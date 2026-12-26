@@ -1,0 +1,697 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>LogicSurgeon Studio — Anti-AI IELTS Writing Surgeon &amp; Precision Digital Toolkits</title>
+<meta name="description" content="Independent digital toolkits and practical playbooks built for precision thinking. Flagship release: Band 8.0 IELTS Writing Surgeon — Anti-AI Logic Coach & Task 2 Playbook." />
+<meta property="og:title" content="LogicSurgeon Studio — Band 8.0 IELTS Writing Surgeon" />
+<meta property="og:description" content="Stop letting ChatGPT rewrite your IELTS Task 2 essays into robotic Band 6.0 clichés. Two-Stage Logic X-Ray, 7-page visual playbook, and 60-second checklist." />
+<meta property="og:image" content="https://logicsurgeon.xyz/assets/cover_16x9_creem.png" />
+<meta property="og:type" content="website" />
+<link rel="icon" type="image/png" href="assets/thumbnail_1x1_creem.png" />
+<style>
+  :root {
+    --paper: #F9F8F4;
+    --surface: #FFFFFF;
+    --ink: #0B192C;
+    --ink-soft: #334155;
+    --ink-muted: #64748B;
+    --line: #E2DDD3;
+    --cobalt: #0F4C81;
+    --cobalt-dark: #0A3860;
+    --cobalt-soft: #EAF2F9;
+    --crimson: #B91C1C;
+    --crimson-soft: #FEF2F2;
+    --emerald: #047857;
+    --emerald-soft: #ECFDF5;
+    --font-sans: "Segoe UI", "Inter", -apple-system, BlinkMacSystemFont, sans-serif;
+    --font-serif: "Georgia", "Times New Roman", serif;
+    --font-mono: "Consolas", ui-monospace, monospace;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html { scroll-behavior: smooth; overflow-x: hidden; }
+  body {
+    background: var(--paper);
+    color: var(--ink);
+    font-family: var(--font-sans);
+    line-height: 1.62;
+    overflow-x: hidden;
+    -webkit-font-smoothing: antialiased;
+  }
+  a { color: var(--cobalt); text-decoration: none; }
+  a:hover { text-decoration: underline; }
+
+  .top-stripe {
+    height: 5px;
+    background: linear-gradient(90deg, var(--cobalt) 0%, var(--cobalt) 72%, var(--crimson) 72%, var(--crimson) 100%);
+  }
+
+  header {
+    position: sticky;
+    top: 0;
+    z-index: 40;
+    background: rgba(249, 248, 244, 0.94);
+    backdrop-filter: blur(8px);
+    border-bottom: 1px solid var(--line);
+  }
+  .nav-inner {
+    max-width: 1120px;
+    margin: 0 auto;
+    padding: 14px 24px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+  }
+  .brand {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    color: var(--ink);
+    font-weight: 800;
+    font-size: 17px;
+    letter-spacing: -0.3px;
+  }
+  .brand:hover { text-decoration: none; }
+  .brand img {
+    width: 30px;
+    height: 30px;
+    border-radius: 6px;
+    border: 1px solid var(--line);
+  }
+  .nav-links {
+    display: flex;
+    align-items: center;
+    gap: 22px;
+    font-size: 14px;
+    font-weight: 600;
+  }
+  .nav-links a { color: var(--ink-soft); }
+  .nav-links a:hover { color: var(--cobalt); text-decoration: none; }
+  .nav-cta {
+    background: var(--cobalt);
+    color: #FFFFFF !important;
+    padding: 8px 15px;
+    border-radius: 6px;
+    font-weight: 700;
+  }
+  .nav-cta:hover { background: var(--cobalt-dark); }
+
+  main { max-width: 1120px; margin: 0 auto; padding: 0 24px; }
+
+  /* Hero */
+  .hero {
+    display: grid;
+    grid-template-columns: 1.05fr 1fr;
+    gap: 44px;
+    align-items: center;
+    padding: 64px 0 56px;
+    border-bottom: 1px solid var(--line);
+  }
+  .eyebrow {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    background: var(--cobalt);
+    color: #FFFFFF;
+    font-family: var(--font-mono);
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: 1.2px;
+    text-transform: uppercase;
+    padding: 6px 12px;
+    border-radius: 3px;
+    margin-bottom: 20px;
+  }
+  .eyebrow .dot {
+    width: 7px;
+    height: 7px;
+    border-radius: 50%;
+    background: #6EE7B7;
+  }
+  h1 {
+    font-size: clamp(32px, 4.2vw, 48px);
+    line-height: 1.1;
+    font-weight: 800;
+    letter-spacing: -1.1px;
+    margin-bottom: 18px;
+  }
+  h1 .red { color: var(--crimson); }
+  h1 .blue { color: var(--cobalt); }
+  .hero-lead {
+    font-size: 17px;
+    color: var(--ink-soft);
+    margin-bottom: 26px;
+    max-width: 540px;
+  }
+  .btn-row {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+    margin-bottom: 22px;
+  }
+  .btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    padding: 13px 22px;
+    border-radius: 7px;
+    font-size: 15px;
+    font-weight: 700;
+    cursor: pointer;
+    border: 1px solid transparent;
+    transition: background 0.15s, border-color 0.15s, transform 0.1s;
+  }
+  .btn:hover { text-decoration: none; }
+  .btn-primary {
+    background: var(--cobalt);
+    color: #FFFFFF;
+    box-shadow: 0 6px 18px rgba(15, 76, 129, 0.2);
+  }
+  .btn-primary:hover { background: var(--cobalt-dark); }
+  .btn-secondary {
+    background: var(--surface);
+    color: var(--ink);
+    border-color: #CBD5E1;
+  }
+  .btn-secondary:hover { border-color: var(--ink); background: #F3F1EA; }
+  .trust-row {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 14px;
+    font-family: var(--font-mono);
+    font-size: 12px;
+    color: var(--ink-muted);
+  }
+  .hero-visual img {
+    width: 100%;
+    height: auto;
+    border-radius: 10px;
+    border: 1px solid var(--line);
+    box-shadow: 0 18px 40px rgba(11, 25, 44, 0.1);
+    display: block;
+  }
+
+  /* Sections */
+  section { padding: 60px 0; border-bottom: 1px solid var(--line); }
+  .sec-kicker {
+    font-family: var(--font-mono);
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: 1.2px;
+    text-transform: uppercase;
+    color: var(--cobalt);
+    margin-bottom: 8px;
+  }
+  h2 {
+    font-size: clamp(24px, 3vw, 34px);
+    line-height: 1.2;
+    font-weight: 800;
+    letter-spacing: -0.6px;
+    margin-bottom: 14px;
+  }
+  .sec-sub {
+    color: var(--ink-soft);
+    font-size: 16px;
+    max-width: 680px;
+    margin-bottom: 32px;
+  }
+
+  /* Feature Grid */
+  .grid-4 {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 20px;
+  }
+  .card {
+    background: var(--surface);
+    border: 1px solid var(--line);
+    border-radius: 10px;
+    padding: 24px;
+  }
+  .card-num {
+    font-family: var(--font-mono);
+    font-size: 12px;
+    font-weight: 700;
+    color: var(--cobalt);
+    background: var(--cobalt-soft);
+    display: inline-block;
+    padding: 3px 9px;
+    border-radius: 4px;
+    margin-bottom: 12px;
+  }
+  .card h3 {
+    font-size: 18px;
+    font-weight: 700;
+    margin-bottom: 8px;
+    color: var(--ink);
+  }
+  .card p { font-size: 14.5px; color: var(--ink-soft); }
+
+  /* Interactive Mini Scanner */
+  .scanner-box {
+    background: var(--surface);
+    border: 1px solid var(--line);
+    border-top: 4px solid var(--cobalt);
+    border-radius: 10px;
+    padding: 26px;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 24px;
+    align-items: start;
+  }
+  .scanner-box textarea {
+    width: 100%;
+    min-height: 150px;
+    padding: 14px;
+    border: 1px solid #CBD5E1;
+    border-radius: 7px;
+    font-family: var(--font-serif);
+    font-size: 15.5px;
+    line-height: 1.65;
+    color: var(--ink);
+    background: #FCFBF8;
+    resize: vertical;
+  }
+  .scanner-actions {
+    margin-top: 12px;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+  }
+  .scan-output {
+    background: #FCFBF8;
+    border: 1px solid var(--line);
+    border-radius: 7px;
+    padding: 16px;
+    min-height: 150px;
+    font-family: var(--font-serif);
+    font-size: 15.5px;
+    line-height: 1.75;
+  }
+  .wavy-flag {
+    color: #991B1B;
+    background: var(--crimson-soft);
+    padding: 1px 4px;
+    border-radius: 3px;
+    text-decoration: underline wavy #DC2626;
+    text-underline-offset: 4px;
+    font-weight: 600;
+  }
+  .scan-stats {
+    margin-top: 12px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 8px;
+    font-family: var(--font-mono);
+    font-size: 12.5px;
+    color: var(--ink-soft);
+  }
+  .pill-bad {
+    background: var(--crimson-soft);
+    color: var(--crimson);
+    border: 1px solid #FECACA;
+    padding: 3px 9px;
+    border-radius: 4px;
+    font-weight: 700;
+  }
+  .pill-good {
+    background: var(--emerald-soft);
+    color: var(--emerald);
+    border: 1px solid #A7F3D0;
+    padding: 3px 9px;
+    border-radius: 4px;
+    font-weight: 700;
+  }
+
+  /* Pricing */
+  .pricing-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 24px;
+    align-items: stretch;
+  }
+  .price-card {
+    background: var(--surface);
+    border: 1px solid var(--line);
+    border-radius: 12px;
+    padding: 30px;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+  }
+  .price-card.featured {
+    border: 2px solid var(--cobalt);
+    box-shadow: 0 16px 36px rgba(15, 76, 129, 0.1);
+    position: relative;
+  }
+  .pop-tag {
+    position: absolute;
+    top: -13px;
+    right: 24px;
+    background: var(--cobalt);
+    color: #FFFFFF;
+    font-family: var(--font-mono);
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 0.9px;
+    text-transform: uppercase;
+    padding: 4px 10px;
+    border-radius: 4px;
+  }
+  .price-amount {
+    font-size: 40px;
+    font-weight: 800;
+    letter-spacing: -1px;
+    margin: 12px 0 4px;
+  }
+  .price-amount span {
+    font-size: 15px;
+    font-weight: 600;
+    color: var(--ink-muted);
+  }
+  .price-note {
+    font-size: 13.5px;
+    color: var(--emerald);
+    font-weight: 700;
+    margin-bottom: 18px;
+  }
+  .checklist {
+    list-style: none;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    margin: 16px 0 26px;
+    font-size: 14.5px;
+    color: var(--ink-soft);
+  }
+  .checklist li::before {
+    content: "✓";
+    color: var(--emerald);
+    font-weight: 800;
+    margin-right: 9px;
+  }
+  .checkout-meta {
+    margin-top: 12px;
+    font-size: 12.5px;
+    color: var(--ink-muted);
+    text-align: center;
+  }
+
+  /* Studio Roadmap */
+  .studio-banner {
+    margin-top: 28px;
+    background: #F2EFE7;
+    border: 1px dashed #C9C2B3;
+    border-radius: 10px;
+    padding: 20px 24px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 16px;
+    flex-wrap: wrap;
+  }
+  .studio-banner strong { font-size: 15px; color: var(--ink); }
+  .studio-banner p { font-size: 13.5px; color: var(--ink-soft); margin-top: 3px; }
+
+  /* FAQ */
+  .faq-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 20px;
+  }
+  .faq-item {
+    background: var(--surface);
+    border: 1px solid var(--line);
+    border-radius: 8px;
+    padding: 20px;
+  }
+  .faq-item h3 { font-size: 16px; margin-bottom: 8px; }
+  .faq-item p { font-size: 14px; color: var(--ink-soft); }
+
+  footer {
+    max-width: 1120px;
+    margin: 0 auto;
+    padding: 36px 24px 52px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 16px;
+    font-size: 13.5px;
+    color: var(--ink-muted);
+  }
+  .footer-links {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 20px;
+  }
+  .footer-links a { color: var(--ink-soft); font-weight: 600; }
+
+  @media (max-width: 860px) {
+    .hero, .grid-4, .scanner-box, .pricing-grid, .faq-grid {
+      grid-template-columns: minmax(0, 1fr);
+    }
+    .hero > *, .scanner-box > *, .pricing-grid > * { min-width: 0; }
+    .nav-inner { padding: 12px 16px; }
+    .brand { font-size: 15px; }
+    .nav-links a:not(.nav-cta) { display: none; }
+    .nav-cta { padding: 7px 11px; font-size: 12.5px; white-space: nowrap; }
+    main { padding: 0 16px; }
+    .hero { padding: 34px 0 36px; gap: 28px; }
+    .price-card, .scanner-box, .card { padding: 20px; }
+  }
+</style>
+</head>
+<body>
+  <div class="top-stripe"></div>
+  <header>
+    <div class="nav-inner">
+      <a class="brand" href="/">
+        <img src="assets/thumbnail_1x1_creem.png" alt="LogicSurgeon Studio" />
+        <span>LogicSurgeon Studio</span>
+      </a>
+      <nav class="nav-links">
+        <a href="#kit">What's Inside</a>
+        <a href="#detector">Free Detector</a>
+        <a href="#pricing">Pricing</a>
+        <a href="#faq">FAQ</a>
+        <a class="nav-cta" href="#pricing">Get Starter Kit — $15</a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero">
+      <div>
+        <div class="eyebrow"><span class="dot"></span>Flagship Digital Release &middot; IELTS Task 2</div>
+        <h1>Stop Letting ChatGPT <span class="red">Ruin</span> Your <span class="blue">IELTS Writing.</span></h1>
+        <p class="hero-lead">
+          Built by a real Band 8.0 IELTS writer. Turn ChatGPT, Claude, Gemini, or DeepSeek into a strict <strong>Two-Stage Logic Surgeon</strong>—zero Round-1 ghostwriting, zero robotic clichés, zero fabricated statistics.
+        </p>
+        <div class="btn-row">
+          <a class="btn btn-primary" href="#pricing">Get the Band 8.0 Starter Kit ($15)</a>
+          <a class="btn btn-secondary" href="detector.html">Launch Full Free Detector →</a>
+        </div>
+        <div class="trust-row">
+          <span>✓ Instant ZIP Download</span>
+          <span>✓ Zero Coding Required</span>
+          <span>✓ One-Time Payment</span>
+        </div>
+      </div>
+      <div class="hero-visual">
+        <img src="assets/cover_16x9_creem.png" alt="Band 8.0 IELTS Writing Surgeon before and after logic chain preview" />
+      </div>
+    </section>
+
+    <section id="kit">
+      <div class="sec-kicker">What You Get</div>
+      <h2>Everything Packaged for Instant 2-Minute Setup</h2>
+      <p class="sec-sub">
+        Our core open-source markdown rules live under MIT on GitHub. This commercial Starter Kit packages the visual Band 8.0 Playbook, printable pre-exam audit card, and 1-click configurations for every major AI platform.
+      </p>
+      <div class="grid-4">
+        <div class="card">
+          <span class="card-num">01 / SETUP PACK</span>
+          <h3>1-Click AI Surgeon Setup Pack + 3 Knowledge Files</h3>
+          <p>Pre-formatted setup blocks for ChatGPT Custom GPTs, Claude Projects, Gemini Gems, and a Universal Single-Prompt Edition for free ChatGPT or DeepSeek—paired with all 3 reference knowledge files.</p>
+        </div>
+        <div class="card">
+          <span class="card-num">02 / VISUAL PLAYBOOK</span>
+          <h3>Band 8.0 Anti-AI Logic Playbook (7-Page PDF)</h3>
+          <p>Covers the Two-Stage Logic X-Ray loop, Concept Splitting, On-the-Spot Deepening, 4 Anti-Nitpicking Iron Laws, the Step-5 Zero-Data Example method, 25-Item AI-Slop Blacklist, and a 14-day sprint plan.</p>
+        </div>
+        <div class="card">
+          <span class="card-num">03 / CHEAT SHEET</span>
+          <h3>60-Second Pre-Exam Logic Checklist (Printable PDF)</h3>
+          <p>A crisp 1-page A4 audit card designed for your desk or phone—run through premise links, prompt qualifiers, and zero-data example checks before writing or submitting.</p>
+        </div>
+        <div class="card">
+          <span class="card-num">04 / QUICKSTART</span>
+          <h3>2-Minute Quickstart &amp; 10-Min Outline Drill</h3>
+          <p>No time to write full 250-word essays daily? Follow the 4-line Outline Drill workflow to sharpen thesis boundaries, causal steps, and everyday precision collocations in under 10 minutes.</p>
+        </div>
+      </div>
+    </section>
+
+    <section id="detector">
+      <div class="sec-kicker">Interactive Live Tool</div>
+      <h2>Test Your Own Paragraph for AI-Slop &amp; Fake Stats</h2>
+      <p class="sec-sub">
+        100% local in your browser—your draft never leaves your device. Try a quick scan right here or open the full clinical workbench.
+      </p>
+      <div class="scanner-box">
+        <div>
+          <textarea id="miniInput" aria-label="Essay draft input">In today's fast-paced society, it is paramount to delve into the undeniable impact of remote work. A 2023 survey of 78% of workers demonstrates that this double-edged sword fosters a myriad of benefits and broadens horizons.</textarea>
+          <div class="scanner-actions">
+            <button class="btn btn-primary" type="button" onclick="runMiniScan()">Scan for AI-Slop</button>
+            <a class="btn btn-secondary" href="detector.html">Open Full Clinical Detector →</a>
+          </div>
+        </div>
+        <div>
+          <div id="miniOutput" class="scan-output"></div>
+          <div class="scan-stats">
+            <span id="miniCount" class="pill-bad">Scanning...</span>
+            <span>Client-side only &middot; Zero server upload</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="pricing">
+      <div class="sec-kicker">Simple Pricing</div>
+      <h2>One-Time Payment. No Recurring Subscription.</h2>
+      <p class="sec-sub">
+        Start with the free open-source repo or grab the complete plug-and-play Band 8.0 Starter Kit delivered immediately as a clean ZIP archive.
+      </p>
+      <div class="pricing-grid">
+        <div class="price-card">
+          <div>
+            <h3>Open-Source Core</h3>
+            <div class="price-amount">$0 <span>/ MIT License</span></div>
+            <p class="price-note" style="color: var(--ink-muted);">For developers &amp; DIY setup</p>
+            <ul class="checklist">
+              <li>Raw GitHub markdown rules (`SKILL.md` + `references/`)</li>
+              <li>Free browser-based Anti-AI Slop Detector</li>
+              <li>Community updates via GitHub repository</li>
+            </ul>
+          </div>
+          <div>
+            <a class="btn btn-secondary" style="width:100%;" href="https://github.com/Chuxingxing701/ielts-writing-surgeon" target="_blank" rel="noopener">View on GitHub</a>
+            <div class="checkout-meta">Public MIT repository &middot; Self-assembly</div>
+          </div>
+        </div>
+
+        <div class="price-card featured">
+          <span class="pop-tag">Instant Download</span>
+          <div>
+            <h3>Band 8.0 Starter Kit (v2.2)</h3>
+            <div class="price-amount">$15 <span>USD one-time</span></div>
+            <p class="price-note">Launch code BAND8 takes $3 off ($12 early-bird)</p>
+            <ul class="checklist">
+              <li>1-Click Setup Pack (ChatGPT, Claude, Gemini, DeepSeek)</li>
+              <li>All 3 Knowledge Files pre-packaged for Custom GPT / Projects</li>
+              <li>7-Page Visual Band 8.0 Anti-AI Logic Playbook (PDF)</li>
+              <li>1-Page Printable 60-Second Pre-Exam Checklist (PDF)</li>
+              <li>2-Minute Quickstart Guide + 10-Min Outline Drill templates</li>
+            </ul>
+          </div>
+          <div>
+            <!-- CREEM_CHECKOUT_URL_PLACEHOLDER -->
+            <a id="buyBtn" class="btn btn-primary" style="width:100%;" href="mailto:support@logicsurgeon.xyz?subject=Band%208.0%20Starter%20Kit%20Checkout">Buy Starter Kit — $15 USD</a>
+            <div class="checkout-meta">Secure checkout &amp; instant automated ZIP delivery via Creem (Merchant of Record). <a href="refund.html">14-day refund policy</a>.</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="studio-banner">
+        <div>
+          <strong>More from LogicSurgeon Studio (Coming Soon)</strong>
+          <p>We also build lightweight, zero-bloat Python automation pipelines, structured LLM workflow kits, and local-first developer utilities.</p>
+        </div>
+        <a class="btn btn-secondary" href="https://github.com/Chuxingxing701" target="_blank" rel="noopener">Follow GitHub Releases →</a>
+      </div>
+    </section>
+
+    <section id="faq">
+      <div class="sec-kicker">FAQ &amp; Support</div>
+      <h2>Common Questions</h2>
+      <div class="faq-grid">
+        <div class="faq-item">
+          <h3>Do I need a paid ChatGPT Plus subscription?</h3>
+          <p>No. The kit includes 1-click setup blocks for ChatGPT Custom GPTs, Claude Projects, and Gemini Gems, plus a Universal Single-Prompt Edition that works in free ChatGPT, DeepSeek, or Gemini.</p>
+        </div>
+        <div class="faq-item">
+          <h3>Will this write IELTS essays for me?</h3>
+          <p>No—and that is the point. Memorizing AI-written essays gets penalized. Stage 1 intentionally forbids English rewrites so you learn to spot missing premises and build authentic Band 8.0 reasoning.</p>
+        </div>
+        <div class="faq-item">
+          <h3>How is the digital product delivered?</h3>
+          <p>Immediately after checkout, our payment partner (Creem) emails you an instant receipt with a secure download link to <code>Band8_IELTS_Writing_Surgeon_Starter_Kit_v2.2.zip</code> and grants ongoing portal access.</p>
+        </div>
+        <div class="faq-item">
+          <h3>How do I get support or request a refund?</h3>
+          <p>Email <a href="mailto:support@logicsurgeon.xyz">support@logicsurgeon.xyz</a> or open an issue on our <a href="https://github.com/Chuxingxing701/ielts-writing-surgeon/issues" target="_blank" rel="noopener">GitHub Support Tracker</a>. We respond within 24–48 business hours and honor our transparent <a href="refund.html">Refund Policy</a>.</p>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div>&copy; 2026 LogicSurgeon Studio &middot; Independent Digital Toolkits &amp; Writing Playbooks</div>
+    <div class="footer-links">
+      <a href="detector.html">Free Detector</a>
+      <a href="terms.html">Terms of Service</a>
+      <a href="privacy.html">Privacy Policy</a>
+      <a href="refund.html">Refund Policy</a>
+      <a href="mailto:support@logicsurgeon.xyz">support@logicsurgeon.xyz</a>
+    </div>
+  </footer>
+
+<script>
+  const AI_PATTERNS = [
+    /\bin today'?s fast-paced society\b/gi,
+    /\bparamount\b/gi,
+    /\bdelve into\b/gi,
+    /\bundeniable\b/gi,
+    /\bdouble-edged sword\b/gi,
+    /\bmyriad\b/gi,
+    /\bplethora\b/gi,
+    /\btapestry\b/gi,
+    /\bbroadens? horizons\b/gi,
+    /\b(?:a|according to a)?\s*20\d{2}\s+(?:survey|study|report)(?:\s+of)?\s+\d{1,3}%/gi,
+    /\b\d{1,3}%\s+of\s+(?:workers|people|students|citizens)\b/gi
+  ];
+
+  function escapeHtml(s) {
+    return s.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;");
+  }
+
+  function runMiniScan() {
+    const raw = document.getElementById("miniInput").value || "";
+    let safe = escapeHtml(raw);
+    let hits = 0;
+    AI_PATTERNS.forEach((re) => {
+      safe = safe.replace(re, (m) => {
+        hits += 1;
+        return '<span class="wavy-flag">' + m + '</span>';
+      });
+    });
+    document.getElementById("miniOutput").innerHTML = safe || "<em>Paste a paragraph on the left to scan.</em>";
+    const badge = document.getElementById("miniCount");
+    if (hits > 0) {
+      badge.className = "pill-bad";
+      badge.textContent = hits + " AI-slop / fake-stat red flags detected";
+    } else {
+      badge.className = "pill-good";
+      badge.textContent = "0 common AI-slop clichés found";
+    }
+  }
+  runMiniScan();
+</script>
+</body>
+</html>

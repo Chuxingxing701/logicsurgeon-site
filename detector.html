@@ -1,0 +1,1115 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>IELTS Writing Surgeon · Band 8.0 Anti-AI Slop Detector</title>
+<style>
+  :root {
+    --paper: #F9F8F4;
+    --surface: #FFFFFF;
+    --ink: #17212B;
+    --ink-soft: #4F5D6B;
+    --ink-faint: #7A8896;
+    --line: #E2DFD5;
+    --line-strong: #C9C4B5;
+    --crimson: #C83E37;
+    --crimson-bg: #FDF1F0;
+    --amber: #B45309;
+    --amber-bg: #FEF6E7;
+    --emerald: #1E7A56;
+    --emerald-bg: #EDF8F3;
+    --cobalt: #1B4D7E;
+    --cobalt-bg: #EFF5FB;
+    --radius: 8px;
+    --font-sans: "PingFang SC", "Noto Sans SC", "Microsoft YaHei", "Segoe UI", system-ui, -apple-system, sans-serif;
+    --font-serif: "Georgia", "Times New Roman", serif;
+    --font-mono: "Consolas", "Cascadia Mono", ui-monospace, monospace;
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html, body {
+    background: var(--paper);
+    color: var(--ink);
+    font-family: var(--font-sans);
+    line-height: 1.6;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  /* Top Clinical Header */
+  .topbar {
+    position: sticky;
+    top: 0;
+    z-index: 30;
+    background: rgba(249, 248, 244, 0.94);
+    backdrop-filter: blur(8px);
+    border-bottom: 1px solid var(--line);
+  }
+  .topbar-inner {
+    max-width: 1220px;
+    margin: 0 auto;
+    padding: 12px 20px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+  }
+  .brand {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+  .brand-mark {
+    width: 32px;
+    height: 32px;
+    border-radius: 6px;
+    background: var(--ink);
+    color: #fff;
+    display: grid;
+    place-items: center;
+    font-weight: 800;
+    font-size: 14px;
+    letter-spacing: -0.5px;
+  }
+  .brand-title {
+    font-weight: 800;
+    font-size: 15px;
+    letter-spacing: -0.2px;
+    color: var(--ink);
+  }
+  .brand-pill {
+    font-size: 11px;
+    font-weight: 700;
+    color: var(--emerald);
+    background: var(--emerald-bg);
+    border: 1px solid #B7E4D0;
+    padding: 2px 8px;
+    border-radius: 999px;
+  }
+
+  .lang-switch {
+    display: inline-flex;
+    background: #EDEAE1;
+    border-radius: 999px;
+    padding: 3px;
+    border: 1px solid var(--line);
+  }
+  .lang-btn {
+    border: none;
+    background: transparent;
+    color: var(--ink-soft);
+    font-size: 12px;
+    font-weight: 700;
+    padding: 4px 12px;
+    border-radius: 999px;
+    cursor: pointer;
+    transition: all 0.16s ease;
+  }
+  .lang-btn.active {
+    background: var(--ink);
+    color: #fff;
+  }
+
+  /* Main Container */
+  .wrap {
+    max-width: 1220px;
+    margin: 0 auto;
+    padding: 24px 20px 56px;
+  }
+
+  /* Hero Thesis */
+  .hero {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-end;
+    gap: 20px;
+    padding-bottom: 18px;
+    margin-bottom: 20px;
+    border-bottom: 1px solid var(--line);
+    flex-wrap: wrap;
+  }
+  .hero h1 {
+    font-size: clamp(22px, 3vw, 31px);
+    font-weight: 800;
+    letter-spacing: -0.5px;
+    line-height: 1.22;
+    color: var(--ink);
+    max-width: 720px;
+  }
+  .hero h1 .underline-red {
+    text-decoration: underline wavy var(--crimson);
+    text-underline-offset: 5px;
+    text-decoration-thickness: 2px;
+  }
+  .hero-sub {
+    margin-top: 8px;
+    color: var(--ink-soft);
+    font-size: 14px;
+    max-width: 680px;
+  }
+  .privacy-note {
+    font-family: var(--font-mono);
+    font-size: 11.5px;
+    color: var(--ink-faint);
+    background: var(--surface);
+    border: 1px solid var(--line);
+    padding: 6px 11px;
+    border-radius: 6px;
+    white-space: nowrap;
+  }
+
+  /* Mode Tabs */
+  .mode-bar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 12px;
+    margin-bottom: 14px;
+  }
+  .tabs {
+    display: inline-flex;
+    gap: 6px;
+    background: #EDEAE1;
+    padding: 4px;
+    border-radius: 8px;
+  }
+  .tab-btn {
+    border: none;
+    background: transparent;
+    color: var(--ink-soft);
+    font-size: 13px;
+    font-weight: 700;
+    padding: 7px 14px;
+    border-radius: 6px;
+    cursor: pointer;
+    transition: all 0.15s ease;
+  }
+  .tab-btn.active {
+    background: var(--surface);
+    color: var(--ink);
+    box-shadow: 0 1px 2px rgba(23, 33, 43, 0.08);
+  }
+
+  .demo-row {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    flex-wrap: wrap;
+  }
+  .demo-label {
+    font-size: 12px;
+    color: var(--ink-faint);
+    font-weight: 600;
+  }
+  .demo-btn {
+    border: 1px solid var(--line-strong);
+    background: var(--surface);
+    color: var(--ink);
+    font-size: 12px;
+    font-weight: 600;
+    padding: 5px 10px;
+    border-radius: 6px;
+    cursor: pointer;
+    transition: border-color 0.15s, background 0.15s;
+  }
+  .demo-btn:hover {
+    border-color: var(--ink);
+    background: #F3F1EA;
+  }
+
+  /* Two-column Clinical Desk */
+  .desk {
+    display: grid;
+    grid-template-columns: minmax(0, 1.12fr) minmax(0, 0.95fr);
+    gap: 18px;
+    align-items: start;
+  }
+  @media (max-width: 900px) {
+    .desk { grid-template-columns: 1fr; }
+  }
+
+  .panel {
+    background: var(--surface);
+    border: 1px solid var(--line);
+    border-radius: var(--radius);
+    padding: 18px;
+  }
+  .panel-head {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 12px;
+    padding-bottom: 10px;
+    border-bottom: 1px solid var(--line);
+  }
+  .panel-title {
+    font-size: 13.5px;
+    font-weight: 800;
+    color: var(--ink);
+    display: flex;
+    align-items: center;
+    gap: 7px;
+  }
+  .meta-count {
+    font-family: var(--font-mono);
+    font-size: 12px;
+    color: var(--ink-faint);
+  }
+
+  label.field-label {
+    display: block;
+    font-size: 12px;
+    font-weight: 700;
+    color: var(--ink-soft);
+    margin-bottom: 5px;
+  }
+  input[type="text"], textarea {
+    width: 100%;
+    border: 1px solid var(--line-strong);
+    border-radius: 6px;
+    background: #FCFBF8;
+    color: var(--ink);
+    font-family: var(--font-sans);
+    font-size: 14px;
+    padding: 10px 12px;
+    transition: border-color 0.15s, box-shadow 0.15s;
+  }
+  input[type="text"]:focus, textarea:focus {
+    outline: none;
+    border-color: var(--cobalt);
+    box-shadow: 0 0 0 3px rgba(27, 77, 126, 0.1);
+    background: #FFFFFF;
+  }
+  textarea#essayInput {
+    font-family: var(--font-serif);
+    font-size: 15.5px;
+    line-height: 1.7;
+    min-height: 230px;
+    resize: vertical;
+  }
+  .field-gap { margin-bottom: 12px; }
+
+  .outline-grid {
+    display: none;
+    flex-direction: column;
+    gap: 10px;
+  }
+  .outline-grid.visible { display: flex; }
+  .draft-box.hidden { display: none; }
+
+  .action-row {
+    margin-top: 12px;
+    display: flex;
+    gap: 8px;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+  }
+  .btn {
+    border: none;
+    border-radius: 6px;
+    font-weight: 700;
+    font-size: 13px;
+    padding: 9px 15px;
+    cursor: pointer;
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    transition: transform 0.1s, opacity 0.15s, background 0.15s;
+  }
+  .btn:active { transform: translateY(1px); }
+  .btn-primary { background: var(--ink); color: #fff; }
+  .btn-primary:hover { background: #263544; }
+  .btn-emerald { background: var(--emerald); color: #fff; }
+  .btn-emerald:hover { background: #176244; }
+  .btn-ghost {
+    background: transparent;
+    color: var(--ink-soft);
+    border: 1px solid var(--line-strong);
+  }
+  .btn-ghost:hover { background: #F3F1EA; color: var(--ink); }
+
+  /* Verdict Strip */
+  .verdict {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    padding: 12px 14px;
+    border-radius: 6px;
+    border: 1px solid var(--line);
+    background: var(--paper);
+    margin-bottom: 14px;
+  }
+  .verdict.clean { background: var(--emerald-bg); border-color: #A7DFC6; }
+  .verdict.warn { background: var(--amber-bg); border-color: #F6D28B; }
+  .verdict.alert { background: var(--crimson-bg); border-color: #F3B7B4; }
+  .verdict-status {
+    font-weight: 800;
+    font-size: 14px;
+  }
+  .verdict.clean .verdict-status { color: var(--emerald); }
+  .verdict.warn .verdict-status { color: var(--amber); }
+  .verdict.alert .verdict-status { color: var(--crimson); }
+  .verdict-desc { font-size: 12.5px; color: var(--ink-soft); margin-top: 2px; }
+
+  .stat-badges {
+    display: flex;
+    gap: 6px;
+    flex-wrap: wrap;
+    margin-bottom: 14px;
+  }
+  .s-badge {
+    font-family: var(--font-mono);
+    font-size: 11.5px;
+    font-weight: 700;
+    padding: 4px 9px;
+    border-radius: 4px;
+    border: 1px solid var(--line);
+    background: var(--paper);
+    color: var(--ink-soft);
+  }
+  .s-badge.red { background: var(--crimson-bg); border-color: #F3B7B4; color: var(--crimson); }
+  .s-badge.amber { background: var(--amber-bg); border-color: #F6D28B; color: var(--amber); }
+  .s-badge.blue { background: var(--cobalt-bg); border-color: #BDD6EE; color: var(--cobalt); }
+
+  /* Annotated Red-Pen Specimen Box (Signature Element) */
+  .specimen-wrap {
+    background: var(--paper);
+    border: 1px solid var(--line-strong);
+    border-radius: 6px;
+    padding: 16px 18px;
+    margin-bottom: 14px;
+    position: relative;
+  }
+  .specimen-eyebrow {
+    font-family: var(--font-mono);
+    font-size: 10.5px;
+    letter-spacing: 0.6px;
+    text-transform: uppercase;
+    color: var(--ink-faint);
+    margin-bottom: 8px;
+    display: flex;
+    justify-content: space-between;
+  }
+  .specimen-body {
+    font-family: var(--font-serif);
+    font-size: 16px;
+    line-height: 1.82;
+    color: var(--ink);
+    white-space: pre-wrap;
+    word-break: break-word;
+  }
+  .specimen-empty {
+    font-family: var(--font-sans);
+    font-size: 13.5px;
+    color: var(--ink-faint);
+    font-style: italic;
+  }
+
+  .mark-slop {
+    background: rgba(200, 62, 55, 0.1);
+    text-decoration: underline wavy var(--crimson);
+    text-underline-offset: 4px;
+    text-decoration-thickness: 2px;
+    padding: 0 2px;
+    border-radius: 2px;
+    cursor: help;
+  }
+  .mark-data {
+    background: rgba(180, 83, 9, 0.14);
+    border-bottom: 2px solid var(--amber);
+    padding: 0 3px;
+    border-radius: 2px;
+    cursor: help;
+  }
+  .mark-linker {
+    background: rgba(27, 77, 126, 0.11);
+    border-bottom: 1.5px dashed var(--cobalt);
+    padding: 0 2px;
+    border-radius: 2px;
+    cursor: help;
+  }
+
+  /* Findings List */
+  .findings-list {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    max-height: 270px;
+    overflow-y: auto;
+    padding-right: 2px;
+  }
+  .finding-item {
+    border: 1px solid var(--line);
+    border-left-width: 3px;
+    border-radius: 5px;
+    padding: 9px 11px;
+    background: #FFFFFF;
+    font-size: 12.8px;
+  }
+  .finding-item.slop { border-left-color: var(--crimson); }
+  .finding-item.data { border-left-color: var(--amber); }
+  .finding-item.linker { border-left-color: var(--cobalt); }
+  .finding-item.good { border-left-color: var(--emerald); background: var(--emerald-bg); }
+  .finding-top {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 8px;
+    margin-bottom: 3px;
+  }
+  .finding-term {
+    font-family: var(--font-mono);
+    font-weight: 700;
+    color: var(--ink);
+  }
+  .finding-tag {
+    font-size: 10.5px;
+    font-weight: 700;
+    padding: 1px 6px;
+    border-radius: 3px;
+  }
+  .finding-item.slop .finding-tag { background: var(--crimson-bg); color: var(--crimson); }
+  .finding-item.data .finding-tag { background: var(--amber-bg); color: var(--amber); }
+  .finding-item.linker .finding-tag { background: var(--cobalt-bg); color: var(--cobalt); }
+  .finding-note { color: var(--ink-soft); }
+
+  /* Prompt Launcher Box */
+  .launcher {
+    margin-top: 16px;
+    padding-top: 14px;
+    border-top: 1px dashed var(--line-strong);
+  }
+  .launcher-desc {
+    font-size: 12.5px;
+    color: var(--ink-soft);
+    margin-bottom: 10px;
+  }
+
+  /* Bottom Product Strip */
+  .cta-strip {
+    margin-top: 26px;
+    background: var(--ink);
+    color: #F9F8F4;
+    border-radius: var(--radius);
+    padding: 20px 22px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 18px;
+    flex-wrap: wrap;
+  }
+  .cta-strip h2 {
+    font-size: 17px;
+    font-weight: 800;
+    margin-bottom: 4px;
+  }
+  .cta-strip p {
+    font-size: 13px;
+    color: #C7D0D9;
+    max-width: 660px;
+  }
+  .cta-actions {
+    display: flex;
+    gap: 10px;
+    flex-wrap: wrap;
+  }
+  .cta-link {
+    text-decoration: none;
+    font-size: 13px;
+    font-weight: 700;
+    padding: 10px 16px;
+    border-radius: 6px;
+    display: inline-block;
+  }
+  .cta-link.primary { background: #26A672; color: #0B1B14; }
+  .cta-link.primary:hover { background: #2DBB81; }
+  .cta-link.secondary { background: transparent; color: #F9F8F4; border: 1px solid #526273; }
+  .cta-link.secondary:hover { border-color: #F9F8F4; }
+
+  .toast {
+    position: fixed;
+    bottom: 22px;
+    right: 22px;
+    background: var(--ink);
+    color: #fff;
+    padding: 10px 16px;
+    border-radius: 6px;
+    font-size: 13px;
+    font-weight: 600;
+    box-shadow: 0 8px 24px rgba(0, 0, 0, 0.18);
+    opacity: 0;
+    pointer-events: none;
+    transform: translateY(8px);
+    transition: all 0.2s ease;
+    z-index: 50;
+  }
+  .toast.show { opacity: 1; transform: translateY(0); }
+</style>
+</head>
+<body>
+
+<header class="topbar">
+  <div class="topbar-inner">
+    <div class="brand">
+      <a href="/" style="font-size:13px;font-weight:700;color:#0F4C81;text-decoration:none;margin-right:6px;">← Home</a>
+      <div class="brand-mark">8.0</div>
+      <div>
+        <div class="brand-title" data-i18n="brandTitle">大作文逻辑外科 · 反 AI 味体检器</div>
+      </div>
+      <span class="brand-pill" data-i18n="brandPill">雅思写作 8.0 亲研</span>
+    </div>
+    <div class="lang-switch" role="group" aria-label="Language switch">
+      <button class="lang-btn active" id="btnZh" type="button">中文</button>
+      <button class="lang-btn" id="btnEn" type="button">EN</button>
+    </div>
+  </div>
+</header>
+
+<main class="wrap">
+  <section class="hero">
+    <div>
+      <h1 data-i18n-html="heroH1">粘贴你的雅思大作文段落，0.1 秒揪出<span class="underline-red">油腻 AI 味</span>与编造假数据</h1>
+      <p class="hero-sub" data-i18n="heroSub">不用注册、不用 API Key。浏览器本地红笔扫描 25+ 考官看吐的套话与假数据，并一键打包「阶段一逻辑外科指令」直接贴进豆包 / DeepSeek / ChatGPT 开练。</p>
+    </div>
+    <div class="privacy-note" data-i18n="privacyNote">100% 本地运行 · 零服务器 · 零隐私上传</div>
+  </section>
+
+  <div class="mode-bar">
+    <div class="tabs">
+      <button class="tab-btn active" id="tabDraft" type="button" data-i18n="tabDraft">全段红笔体检 + 外科指令</button>
+      <button class="tab-btn" id="tabOutline" type="button" data-i18n="tabOutline">10 分钟提纲过招打包器</button>
+    </div>
+    <div class="demo-row" id="demoRow">
+      <span class="demo-label" data-i18n="demoLabel">试一试病例：</span>
+      <button class="demo-btn" type="button" data-demo="aiSlop" data-i18n="demoSlop">AI 油腻翻车稿</button>
+      <button class="demo-btn" type="button" data-demo="leap" data-i18n="demoLeap">逻辑跳步 6.0 稿</button>
+      <button class="demo-btn" type="button" data-demo="band8" data-i18n="demoBand8">8.0 精准干净稿</button>
+    </div>
+  </div>
+
+  <section class="desk">
+    <!-- LEFT: INPUT DESK -->
+    <div class="panel">
+      <div class="panel-head">
+        <div class="panel-title" data-i18n="leftTitle">考卷输入台</div>
+        <div class="meta-count" id="wordCount">0 words</div>
+      </div>
+
+      <div class="field-gap">
+        <label class="field-label" for="promptInput" data-i18n="promptLabel">雅思 Task 2 原题（选填，用于生成一键外科诊断指令）</label>
+        <input type="text" id="promptInput" placeholder="e.g., More people are working from home today. Do the advantages outweigh the disadvantages?" />
+      </div>
+
+      <!-- Mode A: Draft Input -->
+      <div class="draft-box" id="draftBox">
+        <div class="field-gap">
+          <label class="field-label" for="essayInput" data-i18n="essayLabel">粘贴你的英文主体段或全文草稿（实时扫描）</label>
+          <textarea id="essayInput" placeholder="Paste your IELTS Task 2 paragraph here..."></textarea>
+        </div>
+      </div>
+
+      <!-- Mode B: 10-Min Outline Builder -->
+      <div class="outline-grid" id="outlineBox">
+        <div>
+          <label class="field-label" for="stanceInput" data-i18n="stanceLabel">1. 你的大致立场（同意 / 反对 / 分条件）</label>
+          <input type="text" id="stanceInput" placeholder="例：反对一刀切禁止，赞成加强安全监管与准入资质" />
+        </div>
+        <div>
+          <label class="field-label" for="pointsInput" data-i18n="pointsLabel">2. 第一反应想到的 1–2 个粗糙理由（用中文随便写）</label>
+          <textarea id="pointsInput" rows="4" placeholder="例：1. 极限运动能带动偏远山地旅游和就业；2. 成年人有自主选择权，只要管好安全就行。"></textarea>
+        </div>
+        <div>
+          <label class="field-label" for="stuckInput" data-i18n="stuckLabel">3. 卡壳/觉得太浅的地方（选填，AI 将顺着原观点原地推深）</label>
+          <input type="text" id="stuckInput" placeholder="例：第 1 点除了旅游就业不知道怎么往深写，也不确定举什么例子不偏宽" />
+        </div>
+      </div>
+
+      <div class="action-row">
+        <button class="btn btn-ghost" id="btnClear" type="button" data-i18n="btnClear">清空内容</button>
+        <div style="display:flex;gap:8px;flex-wrap:wrap;">
+          <button class="btn btn-emerald" id="btnCopyPrompt" type="button" data-i18n="btnCopyDraft">一键复制 8.0 逻辑外科诊断指令</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- RIGHT: CLINICAL X-RAY -->
+    <div class="panel">
+      <div class="panel-head">
+        <div class="panel-title" data-i18n="rightTitle">临床 X 光排毒报告</div>
+        <div class="meta-count" id="scanTag">LOCAL ENGINE</div>
+      </div>
+
+      <div class="verdict" id="verdictBox">
+        <div>
+          <div class="verdict-status" id="verdictStatus">等待输入段落</div>
+          <div class="verdict-desc" id="verdictDesc">粘贴英文草稿或点击上方“试一试病例”即可秒级扫描。</div>
+        </div>
+      </div>
+
+      <div class="stat-badges">
+        <span class="s-badge" id="badgeSlop">AI 油腻词: 0</span>
+        <span class="s-badge" id="badgeData">疑似假数据: 0</span>
+        <span class="s-badge" id="badgeLinker">传统连词: 0</span>
+      </div>
+
+      <div class="specimen-wrap">
+        <div class="specimen-eyebrow">
+          <span data-i18n="specimenEyebrow">红笔病历预览（悬停标红词看诊断）</span>
+          <span>BAND 8.0 AUDIT</span>
+        </div>
+        <div class="specimen-body" id="specimenPreview">
+          <span class="specimen-empty" data-i18n="specimenEmpty">在左侧粘贴英文段落后，这里会以红笔波浪线标出所有 AI 油腻套话与高危假数据。</span>
+        </div>
+      </div>
+
+      <div class="findings-list" id="findingsList"></div>
+
+      <div class="launcher">
+        <div class="launcher-desc" data-i18n="launcherDesc">
+          纯前端只负责毫秒级扫除表面 AI 味与假数据；要揪出深层 <code>A → B → C → D</code> 逻辑跳步、做概念切割与原地推深，点左侧绿色按钮复制打包好的指令，直接贴进 DeepSeek / 豆包 / ChatGPT / Claude 即可启动「阶段一逻辑外科手术」。
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CONVERSION STRIP (Edit hrefs when publishing) -->
+  <section class="cta-strip">
+    <div>
+      <h2 data-i18n="ctaTitle">想要完整的「雅思写作 8.0 逻辑外科」开箱即用套装？</h2>
+      <p data-i18n="ctaDesc">包含：免部署手机直达智能体 + 出版级《8.0 反 AI 味逻辑急救手册 PDF》+ 1 页可打印《考前 60 秒自查卡》+ 高频母题「逻辑病历」图解合辑。</p>
+    </div>
+    <div class="cta-actions">
+      <a class="cta-link primary" id="ctaPrimary" href="index.html#pricing" data-i18n="ctaPrimary">获取完整 8.0 备考包 →</a>
+      <a class="cta-link secondary" href="https://github.com/Chuxingxing701/ielts-writing-surgeon" target="_blank" rel="noopener" data-i18n="ctaSecondary">GitHub 开源核心</a>
+    </div>
+  </section>
+</main>
+
+<div class="toast" id="toast">已复制</div>
+
+<script>
+(function () {
+  // === 1. DETECTION RULES (Synced with references/anti-ai-vocab-and-cohesion.md) ===
+  const SLOP_RULES = [
+    { re: /\bdelve(?:s|d|ing)?(?:\s+into)?\b/gi, zh: "高频 AI 动词套话。直接用 explore / examine 或具体动词替代。", en: "Top AI-slop verb. Replace with explore, examine, or a concrete action verb." },
+    { re: /\btapestry\b/gi, zh: "典型 AI 矫情隐喻，考官一眼识别。", en: "Signature AI cliché metaphor. Remove and state the concrete relationship." },
+    { re: /\bparamount\b/gi, zh: "AI 辞典换皮词。语境清晰时用 crucial / essential / vital 甚至 important 更自然。", en: "Overused AI thesaurus swap. Use essential, crucial, or plain important if accurate." },
+    { re: /\bundeniable|undeniably\b/gi, zh: "绝对化 AI 腔，缺乏学术克制与限定边界。", en: "Overconfident AI filler. Replace with a precise, qualified claim." },
+    { re: /\bmyriad\b/gi, zh: "假难词换皮。直接写 many / a wide range of 反而更干净。", en: "Pretentious thesaurus swap. Plain many or various reads far cleaner." },
+    { re: /\ba plethora of\b/gi, zh: "考官看吐的“假高级”数量词。", en: "Examiner-trigger cliché. Replace with many, numerous, or specific categories." },
+    { re: /\bpivotal\b/gi, zh: "AI 高频泛用词，建议说清具体起了什么机制作用。", en: "Generic AI adjective. Show the exact causal role instead." },
+    { re: /\bmultifaceted\b/gi, zh: "空心大词，往往用于掩盖没想清楚具体维度。", en: "Hollow umbrella word. Name the exact 2 dimensions directly." },
+    { re: /\bubiquitous\b/gi, zh: "高频 AI 腔，多数语境用 widespread / everyday 更贴切。", en: "Overused AI adjective. Prefer widespread or common unless strictly needed." },
+    { re: /\bspearhead(?:s|ed|ing)?\b/gi, zh: "AI 职场新闻腔，与雅思议论文语域违和。", en: "Corporate AI buzzword. Use lead or drive." },
+    { re: /\bseamless(?:ly)?\b/gi, zh: "AI 产品广告词，学术论证中显得油腻。", en: "Marketing buzzword. Describe the concrete smooth mechanism instead." },
+    { re: /\bbroaden(?:s|ed|ing)?\s+(?:one's|their|our|students'|people's)\s+horizons?\b/gi, zh: "中式模板头号套话！说清到底增加了哪种具体认知或视角。", en: "Classic memorized template cliché. Specify what concrete perspective is gained." },
+    { re: /\bdouble-edged sword\b/gi, zh: "考官看吐的陈旧比喻，立刻删掉，直接点出利弊边界。", en: "Tired template cliché. State the exact trade-off directly." },
+    { re: /\bevery coin has two sides\b/gi, zh: "极低分模板套话，直接删除。", en: "Band 5.5 template cliché. Delete completely." },
+    { re: /\bin today'?s fast-paced (?:society|world|era)\b/gi, zh: "AI/模板开头重灾区！直入题干核心矛盾。", en: "Classic AI template opener. Open directly on the prompt's real tension." },
+    { re: /\bwith the rapid development of\b/gi, zh: "中式模板开头重灾区，毫无信息量。", en: "Empty template opener. Replace with a concrete observation tied to the prompt." },
+    { re: /\bplay(?:s|ed|ing)?\s+an?\s+(?:indispensable|vital|paramount|pivotal|crucial)\s+role\s+in\b/gi, zh: "空壳句型！删掉壳子，直接写主语到底“改变了什么/造成了什么”。", en: "Empty shell phrase. Cut the shell and use a direct causal verb." },
+    { re: /\bspark(?:s|ed|ing)?\s+heated\s+debate\b/gi, zh: "模板开头套话，直接切入双方分歧实质。", en: "Template filler. Name the actual disagreement instead." },
+    { re: /\barouse(?:s|d|ing)?\s+widespread\s+concern\b/gi, zh: "中式模板直译，改用具体后果。", en: "Memorized cliché. State the specific concern directly." },
+    { re: /\b(?:cognitive optimization paradigms?|socio-economic synerg(?:y|ies)|infrastructural deficiencies|holistic ecosystems?)\b/gi, zh: "空心名词化黑话！堆大词反而丢掉动作与因果机制，请拉回高频常用词搭配。", en: "Hollow nominalization jargon. Replace with crisp everyday verbs and nouns." },
+    { re: /\b(?:foster|underscore|bolster)(?:s|ed|ing)?\b/gi, zh: "AI 高频泛用动词（语境精准时可用，但若全篇连发极易显 AI 味，核查是否可用更具体的动作词）。", en: "High-frequency AI verb. Acceptable only when precise; swap for a sharper action verb if generic." }
+  ];
+
+  const DATA_RULES = [
+    { re: /\b\d{1,3}(?:\.\d+)?\s*(?:%|(?:percent|per cent)\b)/gi, zh: "高危！考场严禁编造百分比数据。请改为【Subtype 范畴细化】或【假设性论证】。", en: "Zero-Data Violation! Never invent percentages in IELTS. Use Subtype Narrowing or a Hypothetical Scenario." },
+    { re: /\b(?:according to (?:a|the)?\s*(?:\d{4}\s*)?(?:recent\s*)?(?:survey|study|report|research|statistics)|statistics show that|studies prove that|a \d{4} (?:survey|study|report))\b/gi, zh: "高危！严禁编造“某年调查/研究显示”。考官一眼识破造假，立刻改写为零数据精准例证。", en: "Zero-Data Violation! Fabricated surveys/studies hurt credibility immediately. Switch to a zero-data example." }
+  ];
+
+  const LINKER_RULES = [
+    { re: /\b(?:Furthermore|Moreover|In addition|Additionally|Therefore|Consequently|However|Nevertheless|In conclusion|Firstly|Secondly|Thirdly)\b/g, zh: "传统连接词（前提优先两步法）：先捂住它看前后句是否漏前提！前提闭环且逻辑匹配时安全可用；冲 8.0 可尝试指示代词回指（This shift...）或因果直推。", en: "Standard linker (2-Step Check): Cover it—does the premise still hold? Safe when logic matches; for Band 8+, consider anaphoric nouns (This shift...) or participial flow." }
+  ];
+
+  // === 2. BUILT-IN DEMOS ===
+  const DEMOS = {
+    aiSlop: {
+      prompt: "More and more people are choosing to work from home today. Do the advantages outweigh the disadvantages?",
+      text: "In today's fast-paced society, remote work has sparked heated debate and plays an indispensable role in modern employment. Furthermore, working from home is a double-edged sword that helps employees delve into cognitive optimization paradigms and broaden their horizons. According to a 2023 survey, 78% of remote workers boosted productivity. Moreover, it offers a myriad of paramount benefits for companies."
+    },
+    leap: {
+      prompt: "More and more people are choosing to work from home today. Do the advantages outweigh the disadvantages?",
+      text: "Because remote workers do not need to waste hours on daily commuting, they have more time and energy, which naturally leads to higher work efficiency. Furthermore, companies can save a lot of money on office rent, so their overall profits will inevitably grow much faster."
+    },
+    band8: {
+      prompt: "More and more people are choosing to work from home today. Do the advantages outweigh the disadvantages?",
+      text: "Rather than merely sparing staff from daily traffic, remote work boosts output by protecting uninterrupted deep focus. Freed from constant office chatter, employees can align demanding tasks with their peak energy hours. For instance, software developers working in quiet home settings can tackle complex bugs for hours on end, improving both code quality and mental clarity."
+    }
+  };
+
+  // === 3. I18N DICTIONARY ===
+  const I18N = {
+    zh: {
+      brandTitle: "大作文逻辑外科 · 反 AI 味体检器",
+      brandPill: "雅思写作 8.0 亲研",
+      heroH1: '粘贴你的雅思大作文段落，0.1 秒揪出<span class="underline-red">油腻 AI 味</span>与编造假数据',
+      heroSub: "不用注册、不用 API Key。浏览器本地红笔扫描 25+ 考官看吐的套话与假数据，并一键打包「阶段一逻辑外科指令」直接贴进豆包 / DeepSeek / ChatGPT 开练。",
+      privacyNote: "100% 本地运行 · 零服务器 · 零隐私上传",
+      tabDraft: "全段红笔体检 + 外科指令",
+      tabOutline: "10 分钟提纲过招打包器",
+      demoLabel: "试一试病例：",
+      demoSlop: "AI 油腻翻车稿",
+      demoLeap: "逻辑跳步 6.0 稿",
+      demoBand8: "8.0 精准干净稿",
+      leftTitle: "考卷输入台",
+      promptLabel: "雅思 Task 2 原题（选填，用于生成一键外科诊断指令）",
+      essayLabel: "粘贴你的英文主体段或全文草稿（实时扫描）",
+      stanceLabel: "1. 你的大致立场（同意 / 反对 / 分条件）",
+      pointsLabel: "2. 第一反应想到的 1–2 个粗糙理由（用中文随便写）",
+      stuckLabel: "3. 卡壳/觉得太浅的地方（选填，AI 将顺着原观点原地推深）",
+      btnClear: "清空内容",
+      btnCopyDraft: "一键复制 8.0 逻辑外科诊断指令",
+      btnCopyOutline: "一键复制「10 分钟提纲过招」指令",
+      rightTitle: "临床 X 光排毒报告",
+      specimenEyebrow: "红笔病历预览（悬停标红词看诊断）",
+      specimenEmpty: "在左侧粘贴英文段落后，这里会以红笔波浪线标出所有 AI 油腻套话与高危假数据。",
+      launcherDesc: "纯前端只负责毫秒级扫除表面 AI 味与假数据；要揪出深层 A → B → C → D 逻辑跳步、做概念切割与原地推深，点左侧绿色按钮复制打包好的指令，直接贴进 DeepSeek / 豆包 / ChatGPT / Claude 即可启动「阶段一逻辑外科手术」。",
+      ctaTitle: "想要完整的「雅思写作 8.0 逻辑外科」开箱即用套装？",
+      ctaDesc: "包含：免部署手机直达智能体 + 出版级《8.0 反 AI 味逻辑急救手册 PDF》+ 1 页可打印《考前 60 秒自查卡》+ 高频母题「逻辑病历」图解合辑。",
+      ctaPrimary: "获取完整 8.0 备考包 →",
+      ctaSecondary: "GitHub 开源核心",
+      vEmptyTitle: "等待输入段落",
+      vEmptyDesc: "粘贴英文草稿或点击上方「试一试病例」即可秒级扫描。",
+      vAlertTitle: "高危 AI 油腻味 / 假数据警报！",
+      vAlertDesc: "检测到明显的考官雷区。建议先清掉标红/标黄词，再点绿色按钮进 AI 查深层逻辑跳步。",
+      vWarnTitle: "表面较干净，需核查深层逻辑与连接词",
+      vWarnDesc: "未发现重度 AI 套话，但注意排查连接词前后是否隐藏了「常识跳步」（点击绿色按钮进阶段一拆骨架）。",
+      vCleanTitle: "表面排毒通过！零 AI 套话、零假数据",
+      vCleanDesc: "语言底色干净自然。下一步建议点击绿色按钮，用 AI 外科医生核查深层 A→B→C→D 逻辑闭环与选例精度。",
+      bSlop: "AI 油腻词",
+      bData: "疑似假数据",
+      bLinker: "传统连词",
+      tagSlop: "AI 套话/黑话",
+      tagData: "零数据违规",
+      tagLinker: "连接词两步查",
+      noIssues: "✅ 未扫出 AI 油腻词或编造数据。提示：表面干净不代表没有「逻辑跳步」（例如省时间→高效），请复制左侧指令做阶段一逻辑链体检！",
+      toastCopied: "已复制 8.0 外科指令！直接粘贴到 DeepSeek / 豆包 / ChatGPT 发送即可",
+      toastNeedText: "请先在左侧输入你的段落或提纲内容"
+    },
+    en: {
+      brandTitle: "IELTS Writing Surgeon · Anti-AI Detector",
+      brandPill: "Built by Band 8.0 Writer",
+      heroH1: 'Paste your IELTS Task 2 draft to catch <span class="underline-red">AI-slop clichés</span> & fake stats in 0.1s',
+      heroSub: "No sign-up. No API key. Runs 100% locally in your browser to red-pen 25+ examiner-trigger AI clichés and fabricated stats—then builds a 1-click Stage-1 Logic Surgery prompt for ChatGPT, Claude, or DeepSeek.",
+      privacyNote: "100% Client-Side · Zero Server · Fully Private",
+      tabDraft: "Red-Pen Detox + Surgery Prompt",
+      tabOutline: "10-Min Outline Drill Builder",
+      demoLabel: "Try a specimen:",
+      demoSlop: "AI-Bloated Disaster",
+      demoLeap: "Band 6.0 Logic Leap",
+      demoBand8: "Clean Band 8.0",
+      leftTitle: "Specimen Input Desk",
+      promptLabel: "IELTS Task 2 Prompt (optional, bundled into your 1-click AI surgery prompt)",
+      essayLabel: "Paste your English body paragraph or essay draft (live scan)",
+      stanceLabel: "1. Your rough stance (Agree / Disagree / Conditional boundary)",
+      pointsLabel: "2. 1–2 raw reasons that come to mind first (rough notes are fine)",
+      stuckLabel: "3. Where do you feel stuck or too shallow? (AI will deepen your own idea in place)",
+      btnClear: "Clear",
+      btnCopyDraft: "Copy Stage-1 Logic Surgery Prompt",
+      btnCopyOutline: "Copy 10-Min Outline Drill Prompt",
+      rightTitle: "Clinical Detox X-Ray",
+      specimenEyebrow: "RED-PEN MARKUP PREVIEW (HOVER HIGHLIGHTED PHRASES)",
+      specimenEmpty: "Paste your paragraph on the left to inspect wavy red AI-slop underlines and fake-data flags here.",
+      launcherDesc: "This local scanner catches surface AI clichés, fake statistics, and stacked linkers instantly. To uncover hidden A → B → C → D logical leaps and deepen shallow ideas, click the green button to copy a locked Stage-1 prompt into ChatGPT / Claude / Gemini / DeepSeek.",
+      ctaTitle: "Want the Complete Band 8.0 IELTS Writing Surgeon Kit?",
+      ctaDesc: "Includes: 1-Click ChatGPT/Claude/Gemini Setup Pack + Visual Band 8.0 Logic Playbook PDF + Printable 60-Second Pre-Exam Checklist + Real Case Dissections.",
+      ctaPrimary: "Get the Band 8.0 Kit →",
+      ctaSecondary: "Open-Source Core on GitHub",
+      vEmptyTitle: "Waiting for your specimen",
+      vEmptyDesc: "Paste an English paragraph or click a demo button above for an instant scan.",
+      vAlertTitle: "High-Risk AI-Slop / Fake-Data Alert!",
+      vAlertDesc: "Examiner red flags detected. Cut the crimson/amber items first, then run Stage-1 Logic Surgery via the green button.",
+      vWarnTitle: "Surface Looks Clean — Check Hidden Logic & Linkers",
+      vWarnDesc: "No heavy AI clichés found, but verify whether hidden premise gaps sit behind your linkers using Stage-1 Surgery.",
+      vCleanTitle: "Surface Detox Passed! Zero AI-Slop, Zero Fake Stats",
+      vCleanDesc: "Clean lexical tone. Click the green button next to audit your deep A→B→C→D causal chain and example precision.",
+      bSlop: "AI Clichés",
+      bData: "Fake Stats",
+      bLinker: "Linkers",
+      tagSlop: "AI-Slop",
+      tagData: "Zero-Data Ban",
+      tagLinker: "2-Step Linker",
+      noIssues: "✅ Zero AI-slop clichés or fake stats detected. Note: clean wording can still hide a Band 6.0 logical leap (e.g., saving time → higher efficiency)—copy the Stage-1 prompt to run a full logic X-ray!",
+      toastCopied: "Band 8.0 Surgery Prompt copied! Paste directly into ChatGPT / Claude / DeepSeek.",
+      toastNeedText: "Please enter a paragraph or outline first."
+    }
+  };
+
+  let lang = "en";
+  let mode = "draft"; // "draft" | "outline"
+
+  const el = (id) => document.getElementById(id);
+  const escapeHtml = (s) => s.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
+
+  function applyI18n() {
+    const dict = I18N[lang];
+    document.querySelectorAll("[data-i18n]").forEach((node) => {
+      const k = node.getAttribute("data-i18n");
+      if (dict[k]) node.textContent = dict[k];
+    });
+    document.querySelectorAll("[data-i18n-html]").forEach((node) => {
+      const k = node.getAttribute("data-i18n-html");
+      if (dict[k]) node.innerHTML = dict[k];
+    });
+    el("btnCopyPrompt").textContent = mode === "draft" ? dict.btnCopyDraft : dict.btnCopyOutline;
+    el("btnZh").classList.toggle("active", lang === "zh");
+    el("btnEn").classList.toggle("active", lang === "en");
+    runScan();
+  }
+
+  function runScan() {
+    const dict = I18N[lang];
+    const text = el("essayInput").value || "";
+    const words = text.trim() ? text.trim().split(/\s+/).length : 0;
+    el("wordCount").textContent = `${words} ${words === 1 ? "word" : "words"}`;
+
+    if (!text.trim()) {
+      el("verdictBox").className = "verdict";
+      el("verdictStatus").textContent = dict.vEmptyTitle;
+      el("verdictDesc").textContent = dict.vEmptyDesc;
+      el("badgeSlop").className = "s-badge";
+      el("badgeData").className = "s-badge";
+      el("badgeLinker").className = "s-badge";
+      el("badgeSlop").textContent = `${dict.bSlop}: 0`;
+      el("badgeData").textContent = `${dict.bData}: 0`;
+      el("badgeLinker").textContent = `${dict.bLinker}: 0`;
+      el("specimenPreview").innerHTML = `<span class="specimen-empty">${escapeHtml(dict.specimenEmpty)}</span>`;
+      el("findingsList").innerHTML = "";
+      return;
+    }
+
+    // Collect non-overlapping spans
+    const matches = [];
+    function collect(rules, type) {
+      rules.forEach((r) => {
+        const re = new RegExp(r.re.source, r.re.flags);
+        let m;
+        while ((m = re.exec(text)) !== null) {
+          matches.push({ start: m.index, end: m.index + m[0].length, term: m[0], type, note: lang === "zh" ? r.zh : r.en });
+          if (m.index === re.lastIndex) re.lastIndex++;
+        }
+      });
+    }
+    collect(DATA_RULES, "data");
+    collect(SLOP_RULES, "slop");
+    collect(LINKER_RULES, "linker");
+
+    // Sort by start, prefer data > slop > linker, remove overlaps
+    const prio = { data: 3, slop: 2, linker: 1 };
+    matches.sort((a, b) => a.start - b.start || prio[b.type] - prio[a.type] || (b.end - b.start) - (a.end - a.start));
+    const cleanMatches = [];
+    let cursor = 0;
+    for (const m of matches) {
+      if (m.start >= cursor) {
+        cleanMatches.push(m);
+        cursor = m.end;
+      }
+    }
+
+    // Build annotated HTML
+    let html = "";
+    let idx = 0;
+    for (const m of cleanMatches) {
+      html += escapeHtml(text.slice(idx, m.start));
+      const cls = m.type === "slop" ? "mark-slop" : m.type === "data" ? "mark-data" : "mark-linker";
+      html += `<span class="${cls}" title="${escapeHtml(m.note)}">${escapeHtml(m.term)}</span>`;
+      idx = m.end;
+    }
+    html += escapeHtml(text.slice(idx));
+    el("specimenPreview").innerHTML = html;
+
+    const slopCount = cleanMatches.filter((m) => m.type === "slop").length;
+    const dataCount = cleanMatches.filter((m) => m.type === "data").length;
+    const linkerCount = cleanMatches.filter((m) => m.type === "linker").length;
+
+    el("badgeSlop").textContent = `${dict.bSlop}: ${slopCount}`;
+    el("badgeData").textContent = `${dict.bData}: ${dataCount}`;
+    el("badgeLinker").textContent = `${dict.bLinker}: ${linkerCount}`;
+    el("badgeSlop").className = slopCount > 0 ? "s-badge red" : "s-badge";
+    el("badgeData").className = dataCount > 0 ? "s-badge amber" : "s-badge";
+    el("badgeLinker").className = linkerCount >= 3 ? "s-badge blue" : "s-badge";
+
+    if (slopCount > 0 || dataCount > 0) {
+      el("verdictBox").className = "verdict alert";
+      el("verdictStatus").textContent = dict.vAlertTitle;
+      el("verdictDesc").textContent = dict.vAlertDesc;
+    } else if (linkerCount >= 2) {
+      el("verdictBox").className = "verdict warn";
+      el("verdictStatus").textContent = dict.vWarnTitle;
+      el("verdictDesc").textContent = dict.vWarnDesc;
+    } else {
+      el("verdictBox").className = "verdict clean";
+      el("verdictStatus").textContent = dict.vCleanTitle;
+      el("verdictDesc").textContent = dict.vCleanDesc;
+    }
+
+    // Findings cards (dedupe by lowercase term + type)
+    const seen = new Set();
+    const listHtml = [];
+    for (const m of cleanMatches) {
+      const key = `${m.type}:${m.term.toLowerCase()}`;
+      if (seen.has(key)) continue;
+      seen.add(key);
+      const tag = m.type === "slop" ? dict.tagSlop : m.type === "data" ? dict.tagData : dict.tagLinker;
+      listHtml.push(`
+        <div class="finding-item ${m.type}">
+          <div class="finding-top">
+            <span class="finding-term">${escapeHtml(m.term)}</span>
+            <span class="finding-tag">${escapeHtml(tag)}</span>
+          </div>
+          <div class="finding-note">${escapeHtml(m.note)}</div>
+        </div>
+      `);
+    }
+    if (listHtml.length === 0) {
+      listHtml.push(`<div class="finding-item good"><div class="finding-note">${escapeHtml(dict.noIssues)}</div></div>`);
+    }
+    el("findingsList").innerHTML = listHtml.join("");
+  }
+
+  function buildSurgicalPrompt() {
+    const promptQ = (el("promptInput").value || "").trim() || "(未填原题 / Not specified)";
+    if (mode === "draft") {
+      const essay = (el("essayInput").value || "").trim();
+      if (!essay) return null;
+      if (lang === "zh") {
+        return `请担任「雅思写作 8.0 反 AI 味逻辑外科医生」，严格执行【阶段一：纯逻辑透视与苏格拉底启发】：
+硬性护栏：
+1. 严禁给我估分、严禁输出改写后的英文段落、严禁提前剧透漏掉的前提答案；
+2. 严守反机械找茬 4 铁律：先抓总—分结构与段尾扣题、尊重我原文里的限定词（如 manageable/certain）、不按核心论点排第几句机械挑刺、只抓真跳步与选例精度，没硬伤就放过；
+3. 按 5 步输出：① 剥离裸逻辑链 A → B → C → D 请我核对原意；② 概念边界预警（如有偷换概念）；③ 点出疑似跳步/漏 signpost 的箭头并只抛启发问题（不剧透）；④ 第 5 步零数据举例位建议（如适用）；⑤ 问我骨架是否还原正确以及哪里卡壳/想不下去，等我回复后再进入阶段二推深与去 AI 味表达兜底。
+
+【Task 2 题目】
+${promptQ}
+
+【我的英文段落】
+${essay}`;
+      }
+      return `Act as the "Band 8.0 Anti-AI-Flavor IELTS Writing Surgeon" and strictly run [STAGE 1: Pure Logic X-Ray & Socratic Coaching]:
+Non-negotiable guardrails:
+1. ZERO band score estimates, ZERO rewritten English paragraphs in Round 1, and DO NOT spoil missing premises—pinpoint the gap and ask me first.
+2. Obey the 4 Anti-Nitpicking Iron Laws: track thesis-to-support flow & paragraph-end closure, respect every qualifier (e.g., manageable, certain, blanket), judge argument completeness rather than sentence #1 position, and flag only real logical leaps or overly broad examples.
+3. Output in 5 crisp parts: (1) Bare logic chain A → B → C → D for me to verify; (2) Concept boundary alert if any conflation exists; (3) Exact arrows with suspected missing premises/signposts + Socratic questions; (4) Step-5 zero-data example coordinate if applicable; (5) Ask if the skeleton matches my intent and where I felt stuck before moving to Stage 2.
+
+[IELTS Task 2 Prompt]
+${promptQ}
+
+[My English Draft]
+${essay}`;
+    } else {
+      const stance = (el("stanceInput").value || "").trim();
+      const points = (el("pointsInput").value || "").trim();
+      const stuck = (el("stuckInput").value || "").trim() || (lang === "zh" ? "暂无特别标明，请帮查跳步" : "None specified, please check logical jumps");
+      if (!stance && !points) return null;
+      if (lang === "zh") {
+        return `请担任「雅思写作 8.0 反 AI 味逻辑外科医生」，启动【10 分钟轻量提纲过招模式】：
+跳过逐句语法批改，严格按 4 步高密度输出（严禁吐完整范文，严禁 AI 模板开头与编造假数据）：
+1. 概念切割复核：检查我的立场是否踩了题干“偷换概念”的伪前提；
+2. 总—分提纲逻辑链体检：拆出逻辑链、点出跳步，并对我标出的卡点执行【原地纵深推进】（保留我原观点不动，顺因果推深 1–2 步），顺手标出第 5 步零数据举例位（Subtype 细化或假设论证）；
+3. 开头切入思路：给 1–2 句反模板逻辑切入方向；
+4. 精准话题词沉淀：严控 3–5 个上限（必要术语或高频常用词高概念密度搭配，封杀 delve/paramount/double-edged sword 等 AI 油腻词），标明用在提纲哪一步。
+
+【题目】${promptQ}
+【我的立场】${stance}
+【我的粗糙理由】${points}
+【卡壳/觉得太浅的地方】${stuck}`;
+      }
+      return `Act as the "Band 8.0 Anti-AI-Flavor IELTS Writing Surgeon" and run [10-Minute Outline Drill Mode]:
+Skip full-essay rewriting. Deliver a crisp 4-part pass (no model essays, no cliché openers, zero fabricated statistics):
+1. Concept-Splitting Audit: Check whether my stance falls for any false premise in the prompt.
+2. Outline Logic X-Ray & On-the-Spot Deepening: Map my points into A → B → C, flag logical jumps, deepen my stuck point 1–2 causal steps while keeping my original premise intact, and mark the Step-5 zero-data example slot (Subtype Narrowing or Hypothetical Scenario).
+3. Anti-Cliché Intro Angle: 1–2 sentence strategic opening angle.
+4. Precision Topic Lexis (Hard cap: 3–5 items): Indispensable terms or high-density everyday collocations mapped directly to my outline (strict ban on delve/paramount/double-edged sword).
+
+[Prompt] ${promptQ}
+[My Stance] ${stance}
+[Rough Points] ${points}
+[Stuck / Shallow Spot] ${stuck}`;
+    }
+  }
+
+  function showToast(msg) {
+    const t = el("toast");
+    t.textContent = msg;
+    t.classList.add("show");
+    clearTimeout(t._timer);
+    t._timer = setTimeout(() => t.classList.remove("show"), 2600);
+  }
+
+  // Events
+  el("btnZh").addEventListener("click", () => { lang = "zh"; applyI18n(); });
+  el("btnEn").addEventListener("click", () => { lang = "en"; applyI18n(); });
+
+  el("tabDraft").addEventListener("click", () => {
+    mode = "draft";
+    el("tabDraft").classList.add("active");
+    el("tabOutline").classList.remove("active");
+    el("draftBox").classList.remove("hidden");
+    el("outlineBox").classList.remove("visible");
+    el("demoRow").style.display = "flex";
+    applyI18n();
+  });
+
+  el("tabOutline").addEventListener("click", () => {
+    mode = "outline";
+    el("tabOutline").classList.add("active");
+    el("tabDraft").classList.remove("active");
+    el("draftBox").classList.add("hidden");
+    el("outlineBox").classList.add("visible");
+    el("demoRow").style.display = "none";
+    applyI18n();
+  });
+
+  document.querySelectorAll("[data-demo]").forEach((b) => {
+    b.addEventListener("click", () => {
+      const d = DEMOS[b.getAttribute("data-demo")];
+      el("promptInput").value = d.prompt;
+      el("essayInput").value = d.text;
+      runScan();
+    });
+  });
+
+  el("essayInput").addEventListener("input", runScan);
+
+  el("btnClear").addEventListener("click", () => {
+    el("promptInput").value = "";
+    el("essayInput").value = "";
+    el("stanceInput").value = "";
+    el("pointsInput").value = "";
+    el("stuckInput").value = "";
+    runScan();
+  });
+
+  el("btnCopyPrompt").addEventListener("click", async () => {
+    const built = buildSurgicalPrompt();
+    if (!built) {
+      showToast(I18N[lang].toastNeedText);
+      return;
+    }
+    try {
+      await navigator.clipboard.writeText(built);
+      showToast(I18N[lang].toastCopied);
+    } catch {
+      const ta = document.createElement("textarea");
+      ta.value = built;
+      document.body.appendChild(ta);
+      ta.select();
+      document.execCommand("copy");
+      ta.remove();
+      showToast(I18N[lang].toastCopied);
+    }
+  });
+
+  // Load AI-bloated demo by default so first impression is an instant red-pen hit
+  el("promptInput").value = DEMOS.aiSlop.prompt;
+  el("essayInput").value = DEMOS.aiSlop.text;
+  applyI18n();
+})();
+</script>
+</body>
+</html>
