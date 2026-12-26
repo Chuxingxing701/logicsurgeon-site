@@ -1,0 +1,618 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Academic Paper Coherence &amp; Anti-AI Red-Pen Scanner — LogicSurgeon Studio</title>
+<meta name="description" content="100% browser-local red-pen scanner for English research manuscripts. Catch dangling This/The+noun anaphora, the latter/former, pseudo-cohesion, sentence-initial Because, and LLM statistical fingerprints in 0.1s." />
+<link rel="icon" type="image/png" href="assets/thumbnail_1x1_academic.png" />
+<style>
+  :root {
+    --paper: #F9F8F4;
+    --surface: #FFFFFF;
+    --ink: #0B192C;
+    --ink-soft: #334155;
+    --ink-faint: #64748B;
+    --line: #E2DDD3;
+    --line-strong: #C9C2B3;
+    --cobalt: #0F4C81;
+    --cobalt-soft: #EAF2F9;
+    --crimson: #B91C1C;
+    --crimson-soft: #FEF2F2;
+    --amber: #B45309;
+    --amber-soft: #FEF6E7;
+    --emerald: #047857;
+    --emerald-soft: #ECFDF5;
+    --font-sans: "Segoe UI", "Inter", -apple-system, BlinkMacSystemFont, sans-serif;
+    --font-serif: "Georgia", "Times New Roman", serif;
+    --font-mono: "Consolas", ui-monospace, monospace;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html, body {
+    background: var(--paper);
+    color: var(--ink);
+    font-family: var(--font-sans);
+    line-height: 1.58;
+    overflow-x: hidden;
+    -webkit-font-smoothing: antialiased;
+  }
+  .top-stripe {
+    height: 4px;
+    background: linear-gradient(90deg, var(--cobalt) 0%, var(--cobalt) 72%, var(--crimson) 72%, var(--crimson) 100%);
+  }
+  header {
+    position: sticky;
+    top: 0;
+    z-index: 30;
+    background: rgba(249, 248, 244, 0.94);
+    backdrop-filter: blur(8px);
+    border-bottom: 1px solid var(--line);
+  }
+  .nav-inner {
+    max-width: 1220px;
+    margin: 0 auto;
+    padding: 12px 20px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 12px;
+    flex-wrap: wrap;
+  }
+  .brand-left { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
+  .home-link {
+    font-size: 13px;
+    font-weight: 700;
+    color: var(--cobalt);
+    text-decoration: none;
+  }
+  .home-link:hover { text-decoration: underline; }
+  .mark {
+    background: var(--cobalt);
+    color: #fff;
+    font-family: var(--font-mono);
+    font-weight: 800;
+    font-size: 12px;
+    padding: 4px 8px;
+    border-radius: 5px;
+  }
+  .btitle { font-weight: 800; font-size: 15px; color: var(--ink); }
+  .bpill {
+    font-family: var(--font-mono);
+    font-size: 11px;
+    font-weight: 700;
+    color: var(--emerald);
+    background: var(--emerald-soft);
+    border: 1px solid #A7F3D0;
+    padding: 2px 9px;
+    border-radius: 999px;
+  }
+  .nav-right { display: flex; align-items: center; gap: 10px; }
+  .nav-btn {
+    text-decoration: none;
+    font-size: 13px;
+    font-weight: 700;
+    padding: 7px 13px;
+    border-radius: 6px;
+  }
+  .nav-btn.ghost { color: var(--ink-soft); border: 1px solid var(--line-strong); background: var(--surface); }
+  .nav-btn.solid { background: var(--cobalt); color: #FFFFFF; }
+
+  .wrap { max-width: 1220px; margin: 0 auto; padding: 24px 20px 56px; }
+  .hero {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-end;
+    gap: 18px;
+    padding-bottom: 18px;
+    margin-bottom: 18px;
+    border-bottom: 1px solid var(--line);
+    flex-wrap: wrap;
+  }
+  .hero h1 {
+    font-size: clamp(22px, 3vw, 31px);
+    font-weight: 800;
+    letter-spacing: -0.6px;
+    line-height: 1.2;
+    max-width: 760px;
+  }
+  .u-red {
+    text-decoration: underline wavy var(--crimson);
+    text-underline-offset: 5px;
+    text-decoration-thickness: 2px;
+  }
+  .hero-sub { margin-top: 8px; color: var(--ink-soft); font-size: 14.5px; max-width: 720px; }
+  .priv-pill {
+    font-family: var(--font-mono);
+    font-size: 11.5px;
+    color: var(--ink-faint);
+    background: var(--surface);
+    border: 1px solid var(--line);
+    padding: 7px 12px;
+    border-radius: 6px;
+    white-space: nowrap;
+  }
+
+  .toolbar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin-bottom: 14px;
+  }
+  .demo-row { display: flex; align-items: center; gap: 7px; flex-wrap: wrap; }
+  .demo-lbl { font-size: 12.5px; font-weight: 700; color: var(--ink-faint); }
+  .demo-btn {
+    border: 1px solid var(--line-strong);
+    background: var(--surface);
+    color: var(--ink);
+    font-size: 12.5px;
+    font-weight: 600;
+    padding: 6px 11px;
+    border-radius: 6px;
+    cursor: pointer;
+  }
+  .demo-btn:hover { border-color: var(--cobalt); background: var(--cobalt-soft); }
+
+  .desk {
+    display: grid;
+    grid-template-columns: minmax(0, 1.06fr) minmax(0, 1fr);
+    gap: 18px;
+    align-items: start;
+  }
+  @media (max-width: 920px) { .desk { grid-template-columns: 1fr; } }
+
+  .panel {
+    background: var(--surface);
+    border: 1px solid var(--line);
+    border-radius: 10px;
+    padding: 18px;
+  }
+  .phead {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding-bottom: 10px;
+    margin-bottom: 12px;
+    border-bottom: 1px solid var(--line);
+  }
+  .ptitle { font-size: 13.5px; font-weight: 800; color: var(--ink); }
+  .pmeta { font-family: var(--font-mono); font-size: 12px; color: var(--ink-faint); }
+
+  .flabel { display: block; font-size: 12px; font-weight: 700; color: var(--ink-soft); margin-bottom: 5px; }
+  input[type="text"], textarea {
+    width: 100%;
+    border: 1px solid #CBD5E1;
+    border-radius: 7px;
+    padding: 10px 12px;
+    font-size: 14px;
+    color: var(--ink);
+    background: #FCFBF8;
+    font-family: var(--font-sans);
+  }
+  textarea {
+    min-height: 250px;
+    font-family: var(--font-serif);
+    font-size: 15.5px;
+    line-height: 1.72;
+    resize: vertical;
+    margin-top: 2px;
+  }
+  .field-row { margin-bottom: 12px; }
+  .btn-bar {
+    margin-top: 12px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 10px;
+    flex-wrap: wrap;
+  }
+  .btn {
+    border: 1px solid transparent;
+    border-radius: 7px;
+    padding: 10px 16px;
+    font-size: 13.5px;
+    font-weight: 700;
+    cursor: pointer;
+  }
+  .btn-clear { background: var(--surface); color: var(--ink-soft); border-color: var(--line-strong); }
+  .btn-copy { background: var(--emerald); color: #FFFFFF; }
+  .btn-copy:hover { background: #065F46; }
+
+  .alert-box {
+    border-radius: 7px;
+    padding: 11px 14px;
+    margin-bottom: 12px;
+    font-size: 13px;
+  }
+  .alert-box.bad { background: var(--crimson-soft); border: 1px solid #FECACA; color: #7F1D1D; }
+  .alert-box.ok { background: var(--emerald-soft); border: 1px solid #A7F3D0; color: #065F46; }
+  .alert-box strong { display: block; font-size: 13.5px; margin-bottom: 2px; }
+
+  .metric-row { display: flex; flex-wrap: wrap; gap: 7px; margin-bottom: 12px; }
+  .mpill {
+    font-family: var(--font-mono);
+    font-size: 11.5px;
+    font-weight: 700;
+    padding: 4px 9px;
+    border-radius: 5px;
+    border: 1px solid transparent;
+  }
+  .mpill.red { background: var(--crimson-soft); color: var(--crimson); border-color: #FECACA; }
+  .mpill.amber { background: var(--amber-soft); color: var(--amber); border-color: #FDE68A; }
+  .mpill.blue { background: var(--cobalt-soft); color: var(--cobalt); border-color: #BFD6EA; }
+
+  .specimen {
+    border: 1px solid var(--line);
+    border-radius: 7px;
+    background: #FCFBF8;
+    margin-bottom: 12px;
+    overflow: hidden;
+  }
+  .spec-head {
+    background: #F1EFE8;
+    padding: 6px 12px;
+    display: flex;
+    justify-content: space-between;
+    font-family: var(--font-mono);
+    font-size: 11px;
+    font-weight: 700;
+    color: var(--ink-faint);
+    border-bottom: 1px solid var(--line);
+  }
+  .spec-body {
+    padding: 14px;
+    font-family: var(--font-serif);
+    font-size: 15px;
+    line-height: 1.78;
+    color: var(--ink);
+    white-space: pre-wrap;
+    word-break: break-word;
+  }
+  .flag-aigc {
+    color: #991B1B;
+    background: #FEE2E2;
+    padding: 1px 3px;
+    border-radius: 3px;
+    text-decoration: underline wavy #DC2626;
+    text-underline-offset: 3px;
+    font-weight: 600;
+  }
+  .flag-ref {
+    color: #92400E;
+    background: #FEF3C7;
+    padding: 1px 3px;
+    border-radius: 3px;
+    text-decoration: underline wavy #D97706;
+    text-underline-offset: 3px;
+    font-weight: 600;
+  }
+  .flag-conn {
+    color: #0F4C81;
+    background: #DBEAFE;
+    padding: 1px 3px;
+    border-radius: 3px;
+    text-decoration: underline dotted #0F4C81;
+    text-underline-offset: 3px;
+    font-weight: 600;
+  }
+
+  .findings { display: flex; flex-direction: column; gap: 7px; max-height: 290px; overflow-y: auto; }
+  .fcard {
+    border: 1px solid var(--line);
+    border-left: 3.5px solid var(--crimson);
+    border-radius: 6px;
+    padding: 8px 11px;
+    background: #FFFFFF;
+    font-size: 12.8px;
+  }
+  .fcard.ref { border-left-color: var(--amber); }
+  .fcard.conn { border-left-color: var(--cobalt); }
+  .ftop { display: flex; justify-content: space-between; align-items: center; gap: 8px; margin-bottom: 3px; }
+  .fterm { font-family: var(--font-mono); font-weight: 700; color: var(--ink); }
+  .ftag {
+    font-family: var(--font-mono);
+    font-size: 10.5px;
+    font-weight: 700;
+    padding: 1px 6px;
+    border-radius: 4px;
+  }
+  .ftag.aigc { background: var(--crimson-soft); color: var(--crimson); }
+  .ftag.ref { background: var(--amber-soft); color: var(--amber); }
+  .ftag.conn { background: var(--cobalt-soft); color: var(--cobalt); }
+  .fnote { color: var(--ink-soft); }
+
+  .cta-strip {
+    margin-top: 22px;
+    background: var(--ink);
+    color: #F8FAFC;
+    border-radius: 10px;
+    padding: 22px 24px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 18px;
+    flex-wrap: wrap;
+  }
+  .cta-strip h2 { font-size: 18px; font-weight: 800; margin-bottom: 5px; }
+  .cta-strip p { font-size: 13.5px; color: #CBD5E1; max-width: 680px; }
+  .cta-actions { display: flex; gap: 10px; flex-wrap: wrap; }
+  .cta-link {
+    text-decoration: none;
+    font-size: 13.5px;
+    font-weight: 700;
+    padding: 11px 18px;
+    border-radius: 7px;
+  }
+  .cta-link.primary { background: #10B981; color: #052E1F; }
+  .cta-link.primary:hover { background: #34D399; }
+  .cta-link.secondary { color: #F8FAFC; border: 1px solid #475569; }
+
+  .toast {
+    position: fixed;
+    bottom: 22px;
+    right: 22px;
+    background: var(--ink);
+    color: #fff;
+    padding: 10px 16px;
+    border-radius: 6px;
+    font-size: 13px;
+    font-weight: 600;
+    box-shadow: 0 8px 24px rgba(0,0,0,0.2);
+    opacity: 0;
+    pointer-events: none;
+    transform: translateY(8px);
+    transition: all 0.2s ease;
+    z-index: 50;
+  }
+  .toast.show { opacity: 1; transform: translateY(0); }
+</style>
+</head>
+<body>
+  <div class="top-stripe"></div>
+  <header>
+    <div class="nav-inner">
+      <div class="brand-left">
+        <a class="home-link" href="/">← LogicSurgeon Home</a>
+        <span class="mark">SKU 02</span>
+        <span class="btitle">Academic Paper Coherence &amp; Anti-AI Scanner</span>
+        <span class="bpill">Zero Upload &middot; 100% Local</span>
+      </div>
+      <div class="nav-right">
+        <a class="nav-btn ghost" href="detector.html">IELTS Detector</a>
+        <a class="nav-btn solid" href="https://www.creem.io/product/prod_4EWDlrXTFTFWAlJItY3Ge7?discount_code=PAPER5" target="_blank" rel="noopener">Full Academic Kit ($24 Early-Bird)</a>
+      </div>
+    </div>
+  </header>
+
+  <main class="wrap">
+    <section class="hero">
+      <div>
+        <h1>Paste any English manuscript excerpt to catch <span class="u-red">dangling anaphora, pseudo-cohesion &amp; AIGC fingerprints</span> in 0.1s</h1>
+        <p class="hero-sub">
+          No sign-up. No API key. Your unpublished draft never leaves your browser. Scans for Class A/H dangling references, broken semicolons, sentence-initial <code>Because</code>, hollow predicates, and high-weight LLM stickers—then generates a 1-click <strong>Round-1 Plan-First Surgery Prompt</strong> for Claude, ChatGPT, or Cursor.
+        </p>
+      </div>
+      <div class="priv-pill">100% Client-Side &middot; Safe for Unpublished Manuscripts</div>
+    </section>
+
+    <div class="toolbar">
+      <div class="demo-row">
+        <span class="demo-lbl">Try a manuscript specimen:</span>
+        <button class="demo-btn" type="button" onclick="loadSpecimen('ai')">AI-Polished Review Draft</button>
+        <button class="demo-btn" type="button" onclick="loadSpecimen('anaphora')">Dangling Anaphora &amp; Semicolons</button>
+        <button class="demo-btn" type="button" onclick="loadSpecimen('clean')">Clean Research English</button>
+      </div>
+    </div>
+
+    <section class="desk">
+      <div class="panel">
+        <div class="phead">
+          <span class="ptitle">Manuscript Excerpt Desk</span>
+          <span class="pmeta" id="wordCount">0 words</span>
+        </div>
+        <div class="field-row">
+          <label class="flabel" for="constraintInput">Venue / Hard Page-Limit Constraint (optional — bundled into your 1-click prompt)</label>
+          <input id="constraintInput" type="text" value="ACM / IEEE 8-page hard cap; preserve all citation numbers verbatim" />
+        </div>
+        <div class="field-row">
+          <label class="flabel" for="draftInput">Paste 1–4 paragraphs from Introduction, Related Work, or Discussion (live scan)</label>
+          <textarea id="draftInput" placeholder="Paste your English manuscript excerpt here..."></textarea>
+        </div>
+        <div class="btn-bar">
+          <button class="btn btn-clear" type="button" onclick="clearDraft()">Clear</button>
+          <button class="btn btn-copy" type="button" onclick="copyPlanPrompt()">Copy Round-1 Plan-First Surgery Prompt</button>
+        </div>
+      </div>
+
+      <div class="panel">
+        <div class="phead">
+          <span class="ptitle">Clinical Coherence X-Ray</span>
+          <span class="pmeta">CLASSES A–H + ANTI-AIGC</span>
+        </div>
+
+        <div id="alertBox" class="alert-box bad">
+          <strong>Scanning specimen...</strong>
+        </div>
+
+        <div class="metric-row" id="metricRow"></div>
+
+        <div class="specimen">
+          <div class="spec-head">
+            <span>RED-PEN MARKUP PREVIEW</span>
+            <span>LOCAL ENGINE</span>
+          </div>
+          <div class="spec-body" id="markupPreview"></div>
+        </div>
+
+        <div class="findings" id="findingsList"></div>
+      </div>
+    </section>
+
+    <section class="cta-strip">
+      <div>
+        <h2>Want the full Academic Paper Coherence &amp; Anti-AI Revision Kit?</h2>
+        <p>Includes 1-Click Setup Pack (Claude Projects, ChatGPT Custom GPT, Gemini Gems, Cursor) + 3 Structured Rulebooks + 6-Page Visual Surgical Playbook PDF (8 real manuscript Before→After cases) + 1-Page Printable A4 5-Minute Pre-Submission Desk Audit Card.</p>
+      </div>
+      <div class="cta-actions">
+        <a class="cta-link primary" href="https://www.creem.io/product/prod_4EWDlrXTFTFWAlJItY3Ge7?discount_code=PAPER5" target="_blank" rel="noopener">Get Academic Kit — $24 (Code PAPER5) →</a>
+        <a class="cta-link secondary" href="/#academic">View Full Kit Breakdown</a>
+      </div>
+    </section>
+  </main>
+
+  <div class="toast" id="toast">Copied</div>
+
+<script>
+const SPECIMENS = {
+  ai: `Notably, Velasco and colleagues reported reproducible generation of cortical cell diversity across organoids, cell lines, and batches [86]. Also, Bhaduri and colleagues identified elevated stress pathways and impaired subtype specification [87]. Taken together, these studies—while informative—underscore a pivotal tension; the latter becomes valuable when comparing primary cortex. Because each lysate combined three organoids, it is worth noting that the comparison helps locate dataset quirks and nudged down variance.`,
+  anaphora: `That question requires performance evaluation on independent test observations, because improved fit to the training data may reflect classifier adaptation. An appropriate disease phenotype may include reduced firing in viable tissue; poor electrode contact can produce a similar recording. Formal detection limits also depend on noise, sampling, and calibration. Exposure further conditions this judgment here, and the former result cannot be separated easily.`,
+  clean: `Two cortical organoid studies show why composition reproducibility and fidelity to reference tissue must be assessed separately. Single-cell profiling compared cell populations across lines and differentiation batches and found consistent cortical cell-type composition [86]. A second study compared organoids with primary human cortex and identified elevated stress pathways and impaired molecular subtype specification [87]. Consistency between organoids therefore does not establish how closely their cell states match developing cortex.`
+};
+
+const RULES = [
+  // AIGC & Hollow / Forbidden patterns
+  { cat: "aigc", tag: "LLM Sticker", re: /\b(?:It is worth noting that|Notably,|More importantly,|Importantly,|Taken together,|Beyond [A-Za-z]+,|Here we\b)/gi, note: "High-weight LLM transition sticker. Delete and open directly on the concrete claim or contrast." },
+  { cat: "aigc", tag: "AI / Blog Lexicon", re: /\b(?:delve(?:s|d|ing)?(?:\s+into)?|paramount|tapestry|myriad|pivotal|underscore(?:s|d)?|edged past|nudged down|headroom|dataset quirks|seamlessly|game-changer)\b/gi, note: "Mechanical LLM cliché or casual blog verb that clashes with peer-reviewed research register." },
+  { cat: "aigc", tag: "Initial Because", re: /(?:^|[.!?]\s+)(Because\b)/g, group: 1, note: "Prohibition 08: Avoid sentence-initial 'Because'. Use 'Since'/'As', or make the operation/fact the subject and its consequence the predicate." },
+  { cat: "aigc", tag: "Hollow Predicate", re: /\b(?:becomes? valuable|helps? locate|has to be connected|illustrates? the value of)\b/gi, note: "Lesion 5 (Hollow sentence). Replace with an explicit falsifiable condition: '...only when X. Otherwise, Y.'" },
+  { cat: "aigc", tag: "Em-Dash Stack", re: /—[^—\n]{1,60}—/g, note: "Stacked em-dash interruption (high-weight LLM fingerprint). Replace with a clean clause, parentheses, or a separate sentence." },
+  { cat: "aigc", tag: "Hedge Stack", re: /\b(?:may potentially|might potentially|could potentially)\b/gi, note: "Prohibition 03: Redundant hedge stacking. State the exact boundary condition instead." },
+
+  // Dangling Anaphora & Vague Pointers (Class A & Class H)
+  { cat: "ref", tag: "Class H Pointer", re: /\b(?:the latter|the former)\b/gi, note: "Class H (Zero tolerance): Replace with the exact concrete referent (e.g., 'the donor-held-out result')." },
+  { cat: "ref", tag: "Class H 'here'", re: /\bhere\b/gi, note: "Class H: Check if 'here' is vague. Prefer 'in this section' or name the exact experiment/dataset." },
+  { cat: "ref", tag: "Class A Anaphora", re: /(?:^|[.!?]\s+)((?:The|This|That|These|Those)\s+(?:question|comparison|distinction|studies|result|results|finding|findings|approach|method|issue|tension|problem|judgment))\b/g, group: 1, note: "Class A (Lesion 6): Dangling sentence-initial nominalized anaphora. Repeat the concrete prior noun, define inline, or use a purpose-first verb clause." },
+
+  // Pseudo-Cohesion & Semicolons (Class C & Lesion 3)
+  { cat: "conn", tag: "Class C Semicolon", re: /;/g, note: "Class C: Audit this semicolon. If both halves are distinct claims, split with ', whereas', 'however', a colon, or two separate sentences." },
+  { cat: "conn", tag: "Pseudo-Connector", re: /(?:^|[.!?;\n]\s*)(Also,|Similarly,|Further,|Furthermore,|Moreover,)|\b(?:also|further)\b(?=\s+(?:depend|condition|show|demonstrate|suggest))/gi, group: 1, note: "Lesion 3 (Pseudo-cohesion): Verify whether this marks a true logical link (causation, contrast, scope) rather than 'here is another item'." }
+];
+
+function escapeHtml(s) {
+  return s.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;");
+}
+
+function runScan() {
+  const raw = document.getElementById("draftInput").value || "";
+  const words = raw.trim() ? raw.trim().split(/\s+/).length : 0;
+  document.getElementById("wordCount").textContent = words + " words";
+
+  const matches = [];
+  RULES.forEach((r) => {
+    r.re.lastIndex = 0;
+    let m;
+    while ((m = r.re.exec(raw)) !== null) {
+      let start = m.index;
+      let text = m[0];
+      if (r.group && m[r.group]) {
+        const innerOffset = m[0].indexOf(m[r.group]);
+        start = m.index + innerOffset;
+        text = m[r.group];
+      }
+      matches.push({ start, end: start + text.length, text, cat: r.cat, tag: r.tag, note: r.note });
+      if (m[0].length === 0) r.re.lastIndex++;
+    }
+  });
+
+  // Sort & deduplicate overlapping ranges
+  matches.sort((a, b) => a.start - b.start || (b.end - b.start) - (a.end - a.start));
+  const clean = [];
+  let lastEnd = -1;
+  matches.forEach((m) => {
+    if (m.start >= lastEnd) {
+      clean.push(m);
+      lastEnd = m.end;
+    }
+  });
+
+  let html = "";
+  let pos = 0;
+  clean.forEach((m) => {
+    html += escapeHtml(raw.slice(pos, m.start));
+    const cls = m.cat === "aigc" ? "flag-aigc" : (m.cat === "ref" ? "flag-ref" : "flag-conn");
+    html += '<span class="' + cls + '" title="' + escapeHtml(m.tag + ": " + m.note) + '">' + escapeHtml(raw.slice(m.start, m.end)) + "</span>";
+    pos = m.end;
+  });
+  html += escapeHtml(raw.slice(pos));
+  document.getElementById("markupPreview").innerHTML = html || "<em style='color:#64748B;'>Paste a manuscript paragraph on the left to inspect red-pen coherence flags.</em>";
+
+  const counts = { aigc: 0, ref: 0, conn: 0 };
+  clean.forEach((m) => counts[m.cat]++);
+
+  const alertBox = document.getElementById("alertBox");
+  if (clean.length === 0) {
+    alertBox.className = "alert-box ok";
+    alertBox.innerHTML = "<strong>✓ Clean Surface Pass — Zero Surface AIGC or Pointer Red Flags</strong>Copy the Round-1 Plan-First Prompt to verify deeper paragraph-level argument chains and omitted causal premises.";
+  } else {
+    alertBox.className = "alert-box bad";
+    alertBox.innerHTML = "<strong>" + clean.length + " Coherence / Anti-AI Red Flags Detected</strong>Fix crimson/amber flags first, then run the Round-1 Plan-First Surgery Prompt (zero citation mutation).";
+  }
+
+  document.getElementById("metricRow").innerHTML =
+    '<span class="mpill red">AIGC / Forbidden: ' + counts.aigc + '</span>' +
+    '<span class="mpill amber">Dangling Ref (A/H): ' + counts.ref + '</span>' +
+    '<span class="mpill blue">Semicolon / Linker (C): ' + counts.conn + '</span>';
+
+  const flist = document.getElementById("findingsList");
+  if (clean.length === 0) {
+    flist.innerHTML = "";
+  } else {
+    flist.innerHTML = clean.map((m) => {
+      const fcls = m.cat === "aigc" ? "" : (m.cat === "ref" ? "ref" : "conn");
+      return '<div class="fcard ' + fcls + '"><div class="ftop"><span class="fterm">' + escapeHtml(m.text) + '</span><span class="ftag ' + m.cat + '">' + escapeHtml(m.tag) + '</span></div><div class="fnote">' + escapeHtml(m.note) + '</div></div>';
+    }).join("");
+  }
+}
+
+function loadSpecimen(key) {
+  document.getElementById("draftInput").value = SPECIMENS[key] || "";
+  runScan();
+}
+
+function clearDraft() {
+  document.getElementById("draftInput").value = "";
+  runScan();
+}
+
+function showToast(msg) {
+  const t = document.getElementById("toast");
+  t.textContent = msg;
+  t.classList.add("show");
+  setTimeout(() => t.classList.remove("show"), 2600);
+}
+
+function copyPlanPrompt() {
+  const draft = (document.getElementById("draftInput").value || "").trim();
+  if (!draft) { showToast("Please paste a manuscript excerpt first."); return; }
+  const constraint = (document.getElementById("constraintInput").value || "Preserve exact citation numbers and scientific scope").trim();
+  const prompt = [
+    "Act as the Academic Paper Coherence Surgeon (Round 1 — Plan-First Gate, DO NOT rewrite the full text yet).",
+    "",
+    "Hard constraints: " + constraint,
+    "Absolute rules:",
+    "1. NEVER alter any cited study's conclusion or scope; NEVER add, remove, or renumber citations.",
+    "2. NEVER cut words by deleting logical premises.",
+    "3. Flag all Class A/H dangling references (This/The+noun, the latter/former, vague here), Class C overloaded semicolons, pseudo-connectors, sentence-initial 'Because', and LLM stickers ('Notably,', 'Taken together,', 'It is worth noting that').",
+    "",
+    "Deliver ONLY Round 1:",
+    "- 1-sentence section thesis + Paragraph-by-Paragraph Argument Map (Claim -> Hand-off -> Reasoning Steps -> Evidence)",
+    "- Diagnosed lesions list",
+    "- Revision Plan + 1 Sample Rewritten Paragraph, then STOP for my approval.",
+    "",
+    "Manuscript excerpt:",
+    draft
+  ].join("\n");
+
+  navigator.clipboard.writeText(prompt).then(() => {
+    showToast("Round-1 Plan-First Surgery Prompt copied! Paste into Claude / ChatGPT / Cursor.");
+  }).catch(() => {
+    showToast("Copy failed — please allow clipboard access.");
+  });
+}
+
+document.getElementById("draftInput").addEventListener("input", runScan);
+loadSpecimen("ai");
+</script>
+</body>
+</html>
