@@ -1,0 +1,331 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Marketing Proposal Anti-Hype &amp; Laziness Scanner — LogicSurgeon Studio</title>
+<meta name="description" content="100% browser-local red-pen scanner for marketing proposals, pitch briefs, and internal business cases. Catch empty AI hype, legal ad traps, supply-side fluff, and generate an Express One-Shot Grill or 5-Dim Blind-Spot Audit prompt in 0.1s." />
+<link rel="icon" type="image/png" href="assets/thumbnail_1x1_proposal.png" />
+<style>
+  :root {
+    --paper: #F9F8F4;
+    --surface: #FFFFFF;
+    --ink: #0B192C;
+    --ink-soft: #334155;
+    --ink-faint: #64748B;
+    --line: #E2DDD3;
+    --line-strong: #C9C2B3;
+    --cobalt: #0F4C81;
+    --cobalt-soft: #EAF2F9;
+    --crimson: #B91C1C;
+    --crimson-soft: #FEF2F2;
+    --amber: #B45309;
+    --amber-soft: #FEF6E7;
+    --emerald: #047857;
+    --emerald-soft: #ECFDF5;
+    --font-sans: "Segoe UI", "Inter", -apple-system, BlinkMacSystemFont, sans-serif;
+    --font-serif: "Georgia", "Times New Roman", serif;
+    --font-mono: "Consolas", ui-monospace, monospace;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html, body { background: var(--paper); color: var(--ink); font-family: var(--font-sans); line-height: 1.58; overflow-x: hidden; -webkit-font-smoothing: antialiased; }
+  .top-stripe { height: 4px; background: linear-gradient(90deg, var(--cobalt) 0%, var(--cobalt) 72%, var(--crimson) 72%, var(--crimson) 100%); }
+  header { position: sticky; top: 0; z-index: 30; background: rgba(249, 248, 244, 0.94); backdrop-filter: blur(8px); border-bottom: 1px solid var(--line); }
+  .nav-inner { max-width: 1220px; margin: 0 auto; padding: 12px 20px; display: flex; justify-content: space-between; align-items: center; gap: 12px; flex-wrap: wrap; }
+  .brand-left { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
+  .home-link { font-size: 13px; font-weight: 700; color: var(--cobalt); text-decoration: none; }
+  .home-link:hover { text-decoration: underline; }
+  .mark { background: var(--emerald); color: #fff; font-family: var(--font-mono); font-weight: 800; font-size: 12px; padding: 4px 8px; border-radius: 5px; }
+  .btitle { font-weight: 800; font-size: 15px; color: var(--ink); }
+  .bpill { font-family: var(--font-mono); font-size: 11px; font-weight: 700; color: var(--emerald); background: var(--emerald-soft); border: 1px solid #A7F3D0; padding: 2px 9px; border-radius: 999px; }
+  .nav-right { display: flex; align-items: center; gap: 9px; flex-wrap: wrap; }
+  .nav-btn { text-decoration: none; font-size: 13px; font-weight: 700; padding: 7px 13px; border-radius: 6px; }
+  .nav-btn.ghost { color: var(--ink-soft); border: 1px solid var(--line-strong); background: var(--surface); }
+  .nav-btn.solid { background: var(--cobalt); color: #FFFFFF; }
+
+  .wrap { max-width: 1220px; margin: 0 auto; padding: 24px 20px 56px; }
+  .hero { display: flex; justify-content: space-between; align-items: flex-end; gap: 18px; padding-bottom: 18px; margin-bottom: 18px; border-bottom: 1px solid var(--line); flex-wrap: wrap; }
+  .hero h1 { font-size: clamp(22px, 3vw, 31px); font-weight: 800; letter-spacing: -0.6px; line-height: 1.2; max-width: 780px; }
+  .u-red { text-decoration: underline wavy var(--crimson); text-underline-offset: 5px; text-decoration-thickness: 2px; }
+  .hero-sub { margin-top: 8px; color: var(--ink-soft); font-size: 14.5px; max-width: 740px; }
+  .priv-pill { font-family: var(--font-mono); font-size: 11.5px; color: var(--ink-faint); background: var(--surface); border: 1px solid var(--line); padding: 7px 12px; border-radius: 6px; white-space: nowrap; }
+
+  .toolbar { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 10px; margin-bottom: 14px; }
+  .demo-row { display: flex; align-items: center; gap: 7px; flex-wrap: wrap; }
+  .demo-lbl { font-size: 12.5px; font-weight: 700; color: var(--ink-faint); }
+  .demo-btn { border: 1px solid var(--line-strong); background: var(--surface); color: var(--ink); font-size: 12.5px; font-weight: 600; padding: 6px 11px; border-radius: 6px; cursor: pointer; }
+  .demo-btn:hover { border-color: var(--cobalt); background: var(--cobalt-soft); }
+
+  .desk { display: grid; grid-template-columns: minmax(0, 1.06fr) minmax(0, 1fr); gap: 18px; align-items: start; }
+  @media (max-width: 920px) { .desk { grid-template-columns: 1fr; } }
+
+  .panel { background: var(--surface); border: 1px solid var(--line); border-radius: 10px; padding: 18px; }
+  .phead { display: flex; justify-content: space-between; align-items: center; padding-bottom: 10px; margin-bottom: 12px; border-bottom: 1px solid var(--line); }
+  .ptitle { font-size: 13.5px; font-weight: 800; color: var(--ink); }
+  .pmeta { font-family: var(--font-mono); font-size: 12px; color: var(--ink-faint); }
+
+  .flabel { display: block; font-size: 12px; font-weight: 700; color: var(--ink-soft); margin-bottom: 5px; }
+  input[type="text"], textarea { width: 100%; border: 1px solid #CBD5E1; border-radius: 7px; padding: 10px 12px; font-size: 14px; color: var(--ink); background: #FCFBF8; font-family: var(--font-sans); }
+  textarea { min-height: 245px; font-family: var(--font-serif); font-size: 15.5px; line-height: 1.72; resize: vertical; margin-top: 2px; }
+  .field-row { margin-bottom: 12px; }
+  .btn-bar { margin-top: 12px; display: flex; justify-content: space-between; align-items: center; gap: 8px; flex-wrap: wrap; }
+  .btn { border: 1px solid transparent; border-radius: 7px; padding: 10px 14px; font-size: 13px; font-weight: 700; cursor: pointer; }
+  .btn-clear { background: var(--surface); color: var(--ink-soft); border-color: var(--line-strong); }
+  .btn-audit { background: var(--emerald); color: #FFFFFF; }
+  .btn-audit:hover { background: #065F46; }
+  .btn-grill { background: var(--cobalt); color: #FFFFFF; }
+  .btn-grill:hover { background: #0A3860; }
+
+  .alert-box { border-radius: 7px; padding: 11px 14px; margin-bottom: 12px; font-size: 13px; }
+  .alert-box.bad { background: var(--crimson-soft); border: 1px solid #FECACA; color: #7F1D1D; }
+  .alert-box.ok { background: var(--emerald-soft); border: 1px solid #A7F3D0; color: #065F46; }
+  .alert-box strong { display: block; font-size: 13.5px; margin-bottom: 2px; }
+
+  .metric-row { display: flex; flex-wrap: wrap; gap: 7px; margin-bottom: 12px; }
+  .mpill { font-family: var(--font-mono); font-size: 11.5px; font-weight: 700; padding: 4px 9px; border-radius: 5px; border: 1px solid transparent; }
+  .mpill.red { background: var(--crimson-soft); color: var(--crimson); border-color: #FECACA; }
+  .mpill.amber { background: var(--amber-soft); color: var(--amber); border-color: #FDE68A; }
+  .mpill.blue { background: var(--cobalt-soft); color: var(--cobalt); border-color: #BFD6EA; }
+
+  .specimen { border: 1px solid var(--line); border-radius: 7px; background: #FCFBF8; margin-bottom: 12px; overflow: hidden; }
+  .spec-head { background: #F1EFE8; padding: 6px 12px; display: flex; justify-content: space-between; font-family: var(--font-mono); font-size: 11px; font-weight: 700; color: var(--ink-faint); border-bottom: 1px solid var(--line); }
+  .spec-body { padding: 14px; font-family: var(--font-serif); font-size: 15px; line-height: 1.78; color: var(--ink); white-space: pre-wrap; word-break: break-word; }
+  .flag-hype { color: #991B1B; background: #FEE2E2; padding: 1px 3px; border-radius: 3px; text-decoration: underline wavy #DC2626; text-underline-offset: 3px; font-weight: 600; }
+  .flag-legal { color: #92400E; background: #FEF3C7; padding: 1px 3px; border-radius: 3px; text-decoration: underline wavy #D97706; text-underline-offset: 3px; font-weight: 600; }
+  .flag-yeast { color: #0F4C81; background: #DBEAFE; padding: 1px 3px; border-radius: 3px; text-decoration: underline dotted #0F4C81; text-underline-offset: 3px; font-weight: 600; }
+
+  .findings { display: flex; flex-direction: column; gap: 7px; max-height: 290px; overflow-y: auto; }
+  .fcard { border: 1px solid var(--line); border-left: 3.5px solid var(--crimson); border-radius: 6px; padding: 8px 11px; background: #FFFFFF; font-size: 12.8px; }
+  .fcard.legal { border-left-color: var(--amber); }
+  .fcard.yeast { border-left-color: var(--cobalt); }
+  .ftop { display: flex; justify-content: space-between; align-items: center; gap: 8px; margin-bottom: 3px; }
+  .fterm { font-family: var(--font-mono); font-weight: 700; color: var(--ink); }
+  .ftag { font-family: var(--font-mono); font-size: 10.5px; font-weight: 700; padding: 1px 6px; border-radius: 4px; }
+  .ftag.hype { background: var(--crimson-soft); color: var(--crimson); }
+  .ftag.legal { background: var(--amber-soft); color: var(--amber); }
+  .ftag.yeast { background: var(--cobalt-soft); color: var(--cobalt); }
+  .fnote { color: var(--ink-soft); }
+
+  .cta-strip { margin-top: 22px; background: var(--ink); color: #F8FAFC; border-radius: 10px; padding: 22px 24px; display: flex; justify-content: space-between; align-items: center; gap: 18px; flex-wrap: wrap; }
+  .cta-strip h2 { font-size: 18px; font-weight: 800; margin-bottom: 5px; }
+  .cta-strip p { font-size: 13.5px; color: #CBD5E1; max-width: 680px; }
+  .cta-actions { display: flex; gap: 10px; flex-wrap: wrap; }
+  .cta-link { text-decoration: none; font-size: 13.5px; font-weight: 700; padding: 11px 18px; border-radius: 7px; }
+  .cta-link.primary { background: #10B981; color: #052E1F; }
+  .cta-link.primary:hover { background: #34D399; }
+  .cta-link.secondary { color: #F8FAFC; border: 1px solid #475569; }
+
+  .toast { position: fixed; bottom: 22px; right: 22px; background: var(--ink); color: #fff; padding: 10px 16px; border-radius: 6px; font-size: 13px; font-weight: 600; box-shadow: 0 8px 24px rgba(0,0,0,0.2); opacity: 0; pointer-events: none; transform: translateY(8px); transition: all 0.2s ease; z-index: 50; }
+  .toast.show { opacity: 1; transform: translateY(0); }
+</style>
+</head>
+<body>
+  <div class="top-stripe"></div>
+  <header>
+    <div class="nav-inner">
+      <div class="brand-left">
+        <a class="home-link" href="/">← LogicSurgeon Home</a>
+        <span class="mark">SKU 03</span>
+        <span class="btitle">Proposal Anti-Hype &amp; Laziness Scanner</span>
+        <span class="bpill">Zero Upload &middot; Safe for Client Briefs</span>
+      </div>
+      <div class="nav-right">
+        <a class="nav-btn ghost" href="detector.html">IELTS</a>
+        <a class="nav-btn ghost" href="academic-detector.html">Academic</a>
+        <!-- Live Creem SKU 3 Early-Bird Link -->
+        <a id="navBuySku3" class="nav-btn solid" href="https://www.creem.io/product/prod_2wjsyChaz7cEpLI8mmsf8P?discount_code=PROPOSAL10" target="_blank" rel="noopener">Full Proposal Kit ($29 Early-Bird)</a>
+      </div>
+    </div>
+  </header>
+
+  <main class="wrap">
+    <section class="hero">
+      <div>
+        <h1>Paste any pitch, brief, or pricing proposal to catch <span class="u-red">marketing AI hype, legal ad traps &amp; effort-signaling fluff</span> in 0.1s</h1>
+        <p class="hero-sub">
+          No sign-up. No server upload—your client pricing and unreleased campaign briefs never leave your browser. Red-pen buzzwords and unbacked guarantees, then copy a 1-click <strong>Mode B 5-Dim Audit</strong> or <strong>Express One-Shot Grill</strong> prompt for Claude, ChatGPT, or Cursor.
+        </p>
+      </div>
+      <div class="priv-pill">100% Client-Side &middot; Safe for Confidential Proposals</div>
+    </section>
+
+    <div class="toolbar">
+      <div class="demo-row">
+        <span class="demo-lbl">Try a commercial specimen:</span>
+        <button class="demo-btn" type="button" onclick="loadSpecimen('saas')">SaaS Upgrade Hype Pitch</button>
+        <button class="demo-btn" type="button" onclick="loadSpecimen('budget')">Internal AI Budget Brief</button>
+        <button class="demo-btn" type="button" onclick="loadSpecimen('clean')">Calm 4-Element Executive Case</button>
+      </div>
+    </div>
+
+    <section class="desk">
+      <div class="panel">
+        <div class="phead">
+          <span class="ptitle">Proposal / Brief Specimen Desk</span>
+          <span class="pmeta" id="wordCount">0 words</span>
+        </div>
+        <div class="field-row">
+          <label class="flabel" for="buyerInput">Target Decision-Maker &amp; Attention Window (bundled into your 1-click prompt)</label>
+          <input id="buyerInput" type="text" value="SMB E-commerce Founder / VP Sales — 2-minute scan before deciding budget" />
+        </div>
+        <div class="field-row">
+          <label class="flabel" for="draftInput">Paste your marketing proposal, pricing pitch, or campaign brief (live scan)</label>
+          <textarea id="draftInput" placeholder="Paste your proposal or pitch text here..."></textarea>
+        </div>
+        <div class="btn-bar">
+          <button class="btn btn-clear" type="button" onclick="clearDraft()">Clear</button>
+          <div style="display:flex;gap:8px;flex-wrap:wrap;">
+            <button class="btn btn-grill" type="button" onclick="copyGrillPrompt()">Copy Express One-Shot Grill</button>
+            <button class="btn btn-audit" type="button" onclick="copyAuditPrompt()">Copy 5-Dim Blind-Spot Audit</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="panel">
+        <div class="phead">
+          <span class="ptitle">Commercial Detox X-Ray</span>
+          <span class="pmeta">ANTI-HYPE + COMPLIANCE</span>
+        </div>
+
+        <div id="alertBox" class="alert-box bad"><strong>Scanning specimen...</strong></div>
+        <div class="metric-row" id="metricRow"></div>
+
+        <div class="specimen">
+          <div class="spec-head"><span>RED-PEN MARKUP PREVIEW</span><span>LOCAL ENGINE</span></div>
+          <div class="spec-body" id="markupPreview"></div>
+        </div>
+
+        <div class="findings" id="findingsList"></div>
+      </div>
+    </section>
+
+    <section class="cta-strip">
+      <div>
+        <h2>Want the full Proposal Research &amp; Calm Expression Surgeon Kit?</h2>
+        <p>Includes 1-Click Setup Pack (Claude Projects, ChatGPT Custom GPT, Gemini Gems, Cursor) + Express One-Shot Grill + 3 Structured Rulebooks + 6-Page Visual Commercial Playbook PDF (6 cross-industry cases) + 1-Page Printable A4 5-Minute Pre-Send Audit Card.</p>
+      </div>
+      <div class="cta-actions">
+        <!-- Live Creem SKU 3 Early-Bird CTA -->
+        <a id="ctaBuySku3" class="cta-link primary" href="https://www.creem.io/product/prod_2wjsyChaz7cEpLI8mmsf8P?discount_code=PROPOSAL10" target="_blank" rel="noopener">Get Proposal Kit — $29 (Code PROPOSAL10) →</a>
+        <a class="cta-link secondary" href="https://www.creem.io/product/prod_691mgShdb5oiSF9xnonHWB" target="_blank" rel="noopener">Or Grab All 3 Kits ($59 Bundle)</a>
+      </div>
+    </section>
+  </main>
+
+  <div class="toast" id="toast">Copied</div>
+
+<script>
+const SPECIMENS = {
+  saas: `Our revolutionary, game-changing SaaS 3.0 platform has been meticulously crafted to empower your team and unlock exponential ROI with seamless synergy. As the only zero-latency solution in the industry, we guarantee 2x revenue growth in 30 days while elevating your brand across a holistic ecosystem.`,
+  budget: `By embracing this cutting-edge, transformative AI support wave, our tirelessly engineered workflow will skyrocket customer satisfaction and unleash unmatched operational leverage across the organization with 100% accuracy.`,
+  clean: `In the last 90 days, 62% of support tickets were standard shipping or return-status checks. We propose automating ONLY those two queues while routing VIP accounts and disputes straight to human agents. Month 1 requires 10 hrs/week of ops cleanup, with automatic human fallback if error rate exceeds 3%. Pilot target: >=45% self-resolution on standard queues within 30 days with zero CSAT drop.`
+};
+
+const RULES = [
+  { cat: "hype", tag: "Empty Superlative", re: /\b(?:game-chang(?:er|ing)|revolutionary|disruptive|world-class|best-in-class|unmatched|cutting-edge|next-generation|transformative)\b/gi, note: "Empty marketing superlative. Replace with the exact measurable delta against a named baseline or competitor." },
+  { cat: "hype", tag: "AI Corporate Jargon", re: /\b(?:seamless synergy|paradigm shift|holistic ecosystem|elevat(?:e|ing)\s+your\s+brand|empower(?:s|ing)?|unleash(?:es|ing)?|delve(?:s|d|ing)?(?:\s+into)?|tapestry|paramount)\b/gi, note: "Marketing AI slop. Name the buyer, the exact friction removed, and the operational cost instead." },
+  { cat: "legal", tag: "Compliance / Ad Trap", re: /\b(?:the only|zero[- ]latency|guarantee(?:s|d)?\s+\d+x|guaranteed\s+viral|100%\s+(?:accuracy|guaranteed|roi)|visa[- ]free all the way)\b/gi, note: "Dimension 5 Legal / Dispute Risk: Absolute promises invite ad-compliance rejection and refund disputes. Narrow to verifiable pilot conditions." },
+  { cat: "legal", tag: "Unbacked Growth Claim", re: /\b(?:unlock exponential roi|skyrocket(?:s|ing)?|supercharge(?:s|d)?|10x\s+(?:your\s+)?revenue|massive upside|2x revenue growth)\b/gi, note: "Unbacked growth promise. Apply the 4-Element Calm Claim formula: Factual Basis + Boundary + Cost + 30-Day Pilot Metric." },
+  { cat: "yeast", tag: "Effort / Yeast Fluff", re: /\b(?:meticulously crafted|tirelessly engineered|thoughtfully curated|deeply committed to excellence)\b/gi, note: "Supply-side effort bragging ('the yeast'). Delete completely—decision-makers care only about tangible outcomes ('the wine')." }
+];
+
+function escapeHtml(s) {
+  return s.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;");
+}
+
+function runScan() {
+  const raw = document.getElementById("draftInput").value || "";
+  const words = raw.trim() ? raw.trim().split(/\s+/).length : 0;
+  document.getElementById("wordCount").textContent = words + " words";
+
+  const matches = [];
+  RULES.forEach((r) => {
+    r.re.lastIndex = 0;
+    let m;
+    while ((m = r.re.exec(raw)) !== null) {
+      matches.push({ start: m.index, end: m.index + m[0].length, text: m[0], cat: r.cat, tag: r.tag, note: r.note });
+      if (m[0].length === 0) r.re.lastIndex++;
+    }
+  });
+  matches.sort((a, b) => a.start - b.start || (b.end - b.start) - (a.end - a.start));
+  const clean = [];
+  let lastEnd = -1;
+  matches.forEach((m) => { if (m.start >= lastEnd) { clean.push(m); lastEnd = m.end; } });
+
+  let html = "", pos = 0;
+  clean.forEach((m) => {
+    html += escapeHtml(raw.slice(pos, m.start));
+    const cls = m.cat === "hype" ? "flag-hype" : (m.cat === "legal" ? "flag-legal" : "flag-yeast");
+    html += '<span class="' + cls + '" title="' + escapeHtml(m.tag + ": " + m.note) + '">' + escapeHtml(raw.slice(m.start, m.end)) + "</span>";
+    pos = m.end;
+  });
+  html += escapeHtml(raw.slice(pos));
+  document.getElementById("markupPreview").innerHTML = html || "<em style='color:#64748B;'>Paste a pitch, brief, or pricing proposal on the left to inspect red-pen flags.</em>";
+
+  const counts = { hype: 0, legal: 0, yeast: 0 };
+  clean.forEach((m) => counts[m.cat]++);
+
+  const alertBox = document.getElementById("alertBox");
+  if (clean.length === 0) {
+    alertBox.className = "alert-box ok";
+    alertBox.innerHTML = "<strong>✓ Clean Calm Register — Zero Surface Marketing AI Slop or Legal Red Flags</strong>Copy the 5-Dim Blind-Spot Audit prompt to verify unit-cost floors, true vs. pseudo-competitors, and buyer cognitive gaps.";
+  } else {
+    alertBox.className = "alert-box bad";
+    alertBox.innerHTML = "<strong>" + clean.length + " Hype / Compliance / Effort-Fluff Flags Detected</strong>Strip crimson/amber items first, then run the 5-Dim Blind-Spot Audit or Express One-Shot Grill.";
+  }
+
+  document.getElementById("metricRow").innerHTML =
+    '<span class="mpill red">Marketing Hype: ' + counts.hype + '</span>' +
+    '<span class="mpill amber">Legal / Unbacked: ' + counts.legal + '</span>' +
+    '<span class="mpill blue">Yeast / Effort Fluff: ' + counts.yeast + '</span>';
+
+  document.getElementById("findingsList").innerHTML = clean.map((m) => {
+    const fcls = m.cat === "hype" ? "" : m.cat;
+    return '<div class="fcard ' + fcls + '"><div class="ftop"><span class="fterm">' + escapeHtml(m.text) + '</span><span class="ftag ' + m.cat + '">' + escapeHtml(m.tag) + '</span></div><div class="fnote">' + escapeHtml(m.note) + '</div></div>';
+  }).join("");
+}
+
+function loadSpecimen(k) { document.getElementById("draftInput").value = SPECIMENS[k] || ""; runScan(); }
+function clearDraft() { document.getElementById("draftInput").value = ""; runScan(); }
+function showToast(msg) { const t = document.getElementById("toast"); t.textContent = msg; t.classList.add("show"); setTimeout(() => t.classList.remove("show"), 2600); }
+
+function copyAuditPrompt() {
+  const draft = (document.getElementById("draftInput").value || "").trim();
+  if (!draft) { showToast("Please paste a proposal draft first."); return; }
+  const buyer = (document.getElementById("buyerInput").value || "Decision-maker").trim();
+  const prompt = [
+    "Act as the Proposal Research & Calm Expression Surgeon (Mode B — Audit & Calm Rewrite).",
+    "Target Decision-Maker & Attention Window: " + buyer,
+    "",
+    "Strict Rules:",
+    "1. Grounded Confirmation ONLY (zero hollow flattery) — state what works and its exact boundary.",
+    "2. Run a mandatory 5-Dimension Blind-Spot Scan: (1) Logic leaps, (2) Pricing ladder resistance, (3) Normal-buyer cognitive ceiling, (4) Hidden execution/labor costs, (5) Legal/compliance & reimbursement rules.",
+    "3. Separate ideas explicitly into [New Perspective] vs. [Original-Direction Details].",
+    "4. ZERO-FABRICATION REWRITE: Do NOT invent new features, percentages, or guarantees. Tag all missing numbers [VERIFY] and enforce the 4-Element Calm Claim formula (Basis + Boundary + Cost + Pilot Metric).",
+    "",
+    "Proposal draft:",
+    draft
+  ].join("\n");
+  navigator.clipboard.writeText(prompt).then(() => showToast("5-Dim Blind-Spot Audit Prompt copied!"));
+}
+
+function copyGrillPrompt() {
+  const draft = (document.getElementById("draftInput").value || "").trim();
+  const buyer = (document.getElementById("buyerInput").value || "Decision-maker").trim();
+  const prompt = [
+    "Act as the Proposal Research & Calm Expression Surgeon (Express One-Shot Grill Mode).",
+    "I have a tight deadline. Do NOT write a generic SWOT or full draft yet, and do NOT hallucinate missing numbers.",
+    "Fire ONE compact batch of 5 high-leverage context questions covering: (1) exact buyer & attention window, (2) unit-cost floor / volume-vs-quality model, (3) true vs. pseudo-competitor price ceiling, (4) legal/approval red lines, (5) 30-day pilot verification metric.",
+    "I will answer in 60 seconds (or type TBD), then ship the complete calm 4-element proposal on Turn 2 with every TBD tagged [VERIFY].",
+    "",
+    "Context / rough idea (" + buyer + "):",
+    draft || "[Describe your product, offer, or campaign goal in 2-3 lines]"
+  ].join("\n");
+  navigator.clipboard.writeText(prompt).then(() => showToast("Express One-Shot Grill Prompt copied!"));
+}
+
+document.getElementById("draftInput").addEventListener("input", runScan);
+loadSpecimen("saas");
+</script>
+</body>
+</html>
